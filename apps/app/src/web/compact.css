@@ -6705,10 +6705,11 @@ a.sm-adlink:focus-visible {
 /* ---------------------------------------------------------------- layers (Gradient 0.19)
    The shell in layers you could cut apart: the rail on a grey desk, the navigation panel a step
    lighter, the page on a white sheet with a 14 px radius. Selection is raised (white, a soft
-   shadow), never a grey fill; menus float with the largest shadow. */
+   shadow), never a grey fill; menus float with the largest shadow. The greys are warm paper
+   (Gradient 0.20), never a cold blue-grey. */
 .sm-shell {
-  --c-desk: var(--g-ink-100);
-  --c-desk-panel: var(--g-ink-50);
+  --c-desk: var(--gc-desk, #ebe9e4);
+  --c-desk-panel: var(--gc-panel, #f6f5f1);
   --c-sheet: #ffffff;
   --c-raised: #ffffff;
   --c-layer-gap: 8px;
@@ -6747,7 +6748,7 @@ a.sm-adlink:focus-visible {
 }
 html:has(.sm-shell),
 body:has(.sm-shell) {
-  background: var(--g-ink-100);
+  background: var(--gc-desk, #ebe9e4);
 }
 [data-theme='dark'] body:has(.sm-shell),
 [data-theme='dark'] html:has(.sm-shell) {
