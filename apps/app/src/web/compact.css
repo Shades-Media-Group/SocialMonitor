@@ -381,11 +381,6 @@ body:has(.sm-shell) {
   font-size: 12.5px;
   font-weight: 600;
 }
-.sm-shell .g-btn:not(.g-btn--primary):not(.g-btn--ghost) {
-  background: var(--c-ink);
-  color: var(--c-bg);
-  box-shadow: none;
-}
 .sm-shell .g-btn--primary {
   box-shadow: none;
 }
@@ -7063,6 +7058,36 @@ body:has(.sm-shell) {
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .sm-shell .sm-navpanel__icon {
     border-color: rgb(255 255 255 / 0.12);
+  }
+}
+
+/* ---------------------------------------------------------------- pill buttons (rulebook 2.66)
+   One ink primary per view; every other button is a soft warm-grey pill with ink text. */
+.sm-shell .g-btn,
+.sm-shell .g-btn--sm {
+  border-radius: 999px;
+  font-weight: 500;
+}
+.sm-shell .g-btn:not(.g-btn--primary) {
+  background: var(--gc-soft, #ebe9e4);
+  color: var(--c-ink);
+  box-shadow: none;
+}
+.sm-shell .g-btn:not(.g-btn--primary):hover:not(:disabled) {
+  background: var(--gc-soft-hover, #e0ddd6);
+}
+[data-theme='dark'] .sm-shell .g-btn:not(.g-btn--primary) {
+  background: rgb(255 255 255 / 0.08);
+}
+[data-theme='dark'] .sm-shell .g-btn:not(.g-btn--primary):hover:not(:disabled) {
+  background: rgb(255 255 255 / 0.13);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sm-shell .g-btn:not(.g-btn--primary) {
+    background: rgb(255 255 255 / 0.08);
+  }
+  :root:not([data-theme]) .sm-shell .g-btn:not(.g-btn--primary):hover:not(:disabled) {
+    background: rgb(255 255 255 / 0.13);
   }
 }
 

@@ -345,6 +345,7 @@ function Dashboard({ me }: { me: Me }) {
       {canRun &&
         route.page !== 'people' &&
         route.page !== 'activity' &&
+        route.page !== 'settings' &&
         (!brand || brand.my_role === 'admin') && (
           <button
             class="g-btn g-btn--primary g-btn--sm"
