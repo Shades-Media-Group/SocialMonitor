@@ -6,6 +6,9 @@ export const zh: Dict = {
     General: '通用',
     'Sign-in security': '登录安全',
     Workspace: '工作区',
+    // The rail widens and can be pinned.
+    'Pin the rail': '固定侧栏',
+    'Unpin the rail': '取消固定侧栏',
     // Cards ask one question each.
     'Who is talked about most?': '谁被谈论得最多？',
     'Which brand gets the most comments?': '哪个品牌收到的评论最多？',

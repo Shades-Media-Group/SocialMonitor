@@ -6,6 +6,9 @@ export const ro: Dict = {
     General: 'General',
     'Sign-in security': 'Securitatea conectării',
     Workspace: 'Spațiu de lucru',
+    // The rail widens and can be pinned.
+    'Pin the rail': 'Fixează bara',
+    'Unpin the rail': 'Desprinde bara',
     // Cards ask one question each.
     'Who is talked about most?': 'Despre cine se vorbește cel mai mult?',
     'Which brand gets the most comments?': 'Ce brand primește cele mai multe comentarii?',

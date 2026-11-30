@@ -6,6 +6,9 @@ export const ru: Dict = {
     General: 'Общие',
     'Sign-in security': 'Безопасность входа',
     Workspace: 'Рабочее пространство',
+    // The rail widens and can be pinned.
+    'Pin the rail': 'Закрепить панель',
+    'Unpin the rail': 'Открепить панель',
     // Cards ask one question each.
     'Who is talked about most?': 'О ком говорят больше всего?',
     'Which brand gets the most comments?': 'Какой бренд получает больше всего комментариев?',

@@ -6,6 +6,9 @@ export const fr: Dict = {
     General: 'Général',
     'Sign-in security': 'Sécurité de connexion',
     Workspace: 'Espace de travail',
+    // The rail widens and can be pinned.
+    'Pin the rail': 'Épingler la barre',
+    'Unpin the rail': 'Détacher la barre',
     // Cards ask one question each.
     'Who is talked about most?': 'De qui parle-t-on le plus ?',
     'Which brand gets the most comments?': 'Quelle marque reçoit le plus de commentaires ?',

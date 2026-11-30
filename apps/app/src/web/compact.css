@@ -6756,7 +6756,7 @@ body:has(.sm-shell) {
 }
 .sm-shell .sm-nav {
   top: var(--c-layer-gap);
-  grid-template-columns: 60px minmax(0, 1fr);
+  grid-template-columns: 48px minmax(0, 1fr);
   height: calc(100vh - 2 * var(--c-layer-gap));
   border-right: 0;
   background: transparent;
@@ -6768,9 +6768,9 @@ body:has(.sm-shell) {
 }
 .sm-shell .sm-rail__btn {
   position: relative;
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
 }
 .sm-shell .sm-rail__btn:hover {
   background: rgb(0 0 0 / 0.05);
@@ -6779,24 +6779,6 @@ body:has(.sm-shell) {
   background: var(--c-raised);
   box-shadow: var(--c-shadow-raised);
   color: var(--c-ink);
-}
-/* The name at once on hover, floating beside the rail. */
-.sm-shell .sm-rail__btn[data-tip]:is(:hover, :focus-visible)::after {
-  content: attr(data-tip);
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 8px);
-  z-index: 60;
-  padding: 4px 8px;
-  border-radius: 7px;
-  background: var(--c-raised);
-  box-shadow: var(--c-shadow-float);
-  color: var(--c-text);
-  font-size: 12px;
-  font-weight: 500;
-  white-space: nowrap;
-  transform: translateY(-50%);
-  pointer-events: none;
 }
 /* The rail's one red: something waits for an answer. */
 .sm-shell .sm-rail__dot {
@@ -6927,6 +6909,130 @@ body:has(.sm-shell) {
   .sm-shell .sm-pagehead {
     margin: 0 -14px 12px;
     padding: 10px 14px;
+  }
+}
+
+/* ---------------------------------------------------------------- rail (Gradient 0.20)
+   48 px, 34 px buttons, no empty strip. A pause on it widens it over the panel with every
+   area's name; the pin keeps it wide and the page moves over. Areas drag into each person's
+   order. Icons are ink at rest. */
+.sm-shell {
+  --c-rail-w: 48px;
+  --c-rail-wide: 200px;
+}
+.sm-shell .sm-nav {
+  z-index: 30;
+}
+.sm-shell .sm-rail {
+  z-index: 2;
+  align-items: stretch;
+  width: var(--c-rail-w);
+  padding: 4px 7px;
+  transition:
+    width 0.16s ease,
+    box-shadow 0.16s ease;
+}
+.sm-shell .sm-rail__head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  margin-bottom: 8px;
+}
+.sm-shell .sm-rail__logo {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+}
+.sm-shell .sm-rail__pin {
+  display: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-left: auto;
+  border: 1px solid var(--c-layer-line, rgb(0 0 0 / 0.1));
+  border-radius: 50%;
+  background: var(--c-raised);
+  color: var(--c-ink);
+  cursor: pointer;
+}
+.sm-shell .sm-rail__pin[aria-pressed='true'] {
+  background: var(--c-ink);
+  color: var(--c-sheet);
+}
+.sm-shell .sm-rail__btn,
+.sm-shell .sm-rail__me .sm-menu__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  padding: 0 8px;
+  overflow: hidden;
+  color: var(--c-ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sm-shell .sm-rail__btn > :is(svg, .sm-icon),
+.sm-shell .sm-rail__me .sm-nav__avatar {
+  flex: none;
+}
+.sm-shell .sm-rail__me .sm-menu__trigger {
+  height: 34px;
+  padding: 0 5px;
+  border-radius: 9px;
+}
+.sm-shell .sm-rail__label {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.sm-shell .sm-rail__btn[data-drag='self'] {
+  opacity: 0.4;
+}
+.sm-shell .sm-rail__btn[data-drag='target'] {
+  box-shadow: inset 0 2px 0 var(--c-ink);
+}
+/* Widened by a pause: it floats over the panel. */
+.sm-shell .sm-rail.is-expanded {
+  width: var(--c-rail-wide);
+  border-radius: 0 var(--c-layer-radius) var(--c-layer-radius) 0;
+  background: var(--c-desk);
+  box-shadow: var(--c-shadow-float);
+}
+.sm-shell .sm-rail.is-expanded .sm-rail__label {
+  opacity: 1;
+}
+.sm-shell .sm-rail.is-expanded .sm-rail__pin {
+  display: grid;
+}
+/* Pinned: the rail keeps its width and the panel and page move over. */
+.sm-shell.is-rail-pinned {
+  --sm-nav-w: calc(284px - 48px + var(--c-rail-wide));
+}
+.sm-shell.is-rail-pinned .sm-nav {
+  grid-template-columns: var(--c-rail-wide) minmax(0, 1fr);
+}
+.sm-shell.is-rail-pinned .sm-rail.is-expanded {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+@media (max-width: 900px) {
+  .sm-shell .sm-rail.is-expanded {
+    width: var(--c-rail-w);
+    background: transparent;
+    box-shadow: none;
+  }
+  .sm-shell .sm-rail.is-expanded :is(.sm-rail__label, .sm-rail__pin) {
+    display: none;
+  }
+  .sm-shell.is-rail-pinned .sm-nav {
+    grid-template-columns: 48px minmax(0, 1fr);
   }
 }
 

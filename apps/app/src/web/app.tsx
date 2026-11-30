@@ -11,6 +11,7 @@ import { Palette } from './palette.tsx'
 import { UpdateSheet } from './update.tsx'
 import { RunActivity, progressShare, readProgress } from './run-activity.tsx'
 import { SETTINGS_PARTS, SettingsPage } from './settings.tsx'
+import { useRail } from './rail.ts'
 import type { ViewMode } from './json.tsx'
 import { readMode, saveMode } from './json.tsx'
 import { Home } from './home.tsx'
@@ -41,6 +42,33 @@ export const TAB_ICON: Record<Tab, IconName> = {
   settings: 'settings',
   admin: 'lock',
 }
+
+/** The rail's areas, in their default order; each person can drag them into their own. */
+const RAIL = {
+  home: ['home', 'All brands', '/', 'home'],
+  people: ['group', 'People', '/people', 'people'],
+  activity: ['lock', 'Activity', '/activity', 'activity'],
+  settings: ['settings', 'Settings', '/settings', 'settings'],
+} as const satisfies Record<string, readonly [IconName, string, string, string]>
+const RAIL_IDS = Object.keys(RAIL) as (keyof typeof RAIL)[]
+
+/** A pushpin: keeps the rail wide. */
+const PinGlyph = () => (
+  <svg
+    width="15"
+    height="15"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="1.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+  >
+    <path d="M9 4h6l-1 6 3 3v2H7v-2l3-3-1-6z" />
+    <path d="M12 15v5" />
+  </svg>
+)
 
 /** Where the app is: the brand list, a new brand, or one brand's tab. Kept in the address path. */
 export type Route =
@@ -277,6 +305,7 @@ function Dashboard({ me }: { me: Me }) {
   }
   const canRun = me.super || me.memberships.some((m) => m.role === 'admin')
   const manages = canRun
+  const rail = useRail(RAIL_IDS)
 
   if (route.page === 'print')
     return loaded && brand ? (
@@ -331,65 +360,57 @@ function Dashboard({ me }: { me: Me }) {
   const page = { ...state, actions }
 
   return (
-    <div class={`sm-shell${navOpen ? ' is-nav-open' : ''}`}>
+    <div class={`sm-shell${navOpen ? ' is-nav-open' : ''}${rail.pinned ? ' is-rail-pinned' : ''}`}>
       <aside class="sm-nav" aria-label={t('Navigation')}>
-        <div class="sm-rail">
-          <a class="sm-rail__logo" href="/" aria-label={t('SocialMonitor, all brands')}>
-            <Mark />
-          </a>
-          <a
-            class="sm-rail__btn"
-            href="/"
-            aria-current={route.page === 'home' ? 'page' : undefined}
-            aria-label={t('All brands')}
-            data-tip={t('All brands')}
-          >
-            <Icon name="home" size={18} />
-            {brands.some((b) => (b.counts.needs_reply ?? 0) > 0) && (
-              <span class="sm-rail__dot" aria-hidden="true" />
-            )}
-          </a>
+        <div class={`sm-rail${rail.expanded ? ' is-expanded' : ''}`} {...rail.railProps}>
+          <div class="sm-rail__head">
+            <a class="sm-rail__logo" href="/" aria-label={t('SocialMonitor, all brands')}>
+              <Mark />
+            </a>
+            <button
+              class="sm-rail__pin"
+              type="button"
+              aria-pressed={rail.pinned}
+              aria-label={rail.pinned ? t('Unpin the rail') : t('Pin the rail')}
+              title={rail.pinned ? t('Unpin the rail') : t('Pin the rail')}
+              onClick={rail.togglePin}
+            >
+              <PinGlyph />
+            </button>
+          </div>
+          {rail.order.map((id) => {
+            const [icon, label, href, page] = RAIL[id]
+            if ((id === 'people' || id === 'activity') && !manages) return null
+            return (
+              <a
+                {...rail.dragProps(id)}
+                class="sm-rail__btn"
+                href={href}
+                aria-current={route.page === page ? 'page' : undefined}
+                aria-label={t(label)}
+                onClick={() => !rail.pinned && rail.collapse()}
+              >
+                <Icon name={icon} size={18} />
+                <span class="sm-rail__label g-rail__label">{t(label)}</span>
+                {id === 'home' && brands.some((b) => (b.counts.needs_reply ?? 0) > 0) && (
+                  <span class="sm-rail__dot" aria-hidden="true" />
+                )}
+              </a>
+            )
+          })}
+          <span class="sm-rail__spacer" />
           <button
             class="sm-rail__btn"
             type="button"
             aria-label={t('Search and jump (⌘K)')}
-            data-tip={t('Search and jump (⌘K)')}
-            onClick={() => setPalette(true)}
+            onClick={() => {
+              rail.collapse()
+              setPalette(true)
+            }}
           >
             <Icon name="search" size={18} />
+            <span class="sm-rail__label g-rail__label">{t('Search')}</span>
           </button>
-          {manages && (
-            <a
-              class="sm-rail__btn"
-              href="/people"
-              aria-current={route.page === 'people' ? 'page' : undefined}
-              aria-label={t('People')}
-              data-tip={t('People')}
-            >
-              <Icon name="group" size={18} />
-            </a>
-          )}
-          {manages && (
-            <a
-              class="sm-rail__btn"
-              href="/activity"
-              aria-current={route.page === 'activity' ? 'page' : undefined}
-              aria-label={t('Activity')}
-              data-tip={t('Activity')}
-            >
-              <Icon name="lock" size={18} />
-            </a>
-          )}
-          <span class="sm-rail__spacer" />
-          <a
-            class="sm-rail__btn"
-            href="/settings"
-            aria-current={route.page === 'settings' ? 'page' : undefined}
-            aria-label={t('Settings')}
-            data-tip={t('Settings')}
-          >
-            <Icon name="settings" size={18} />
-          </a>
           <div class="sm-rail__me">
             <Menu
               label={t('Account')}
@@ -402,6 +423,7 @@ function Dashboard({ me }: { me: Me }) {
               <span class="sm-nav__avatar" aria-hidden="true">
                 {(me.name || me.email).slice(0, 1).toUpperCase()}
               </span>
+              <span class="sm-rail__label g-rail__label">{me.name || me.email}</span>
             </Menu>
           </div>
         </div>
