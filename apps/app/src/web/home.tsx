@@ -178,9 +178,9 @@ export function Home({
                 </div>
                 {(tab === 'brands' || tab === 'reputation' || tab === 'reach') && (
                   <div class="sm-layout sm-home-charts">
-                    <section class="sm-box sm-span-4">
+                    <section class="sm-box sm-span-5">
                       <header class="sm-box__head">
-                        <h2>{t('Share of voice')}</h2>
+                        <h2>{t('Who is talked about most?')}</h2>
                         <span class="sm-box__meta">{t('Last 30 days')}</span>
                       </header>
                       <Donut
@@ -189,14 +189,14 @@ export function Home({
                         caption={t('comments')}
                       />
                     </section>
-                    <section class="sm-box sm-span-8">
+                    <section class="sm-box sm-span-7">
                       <header class="sm-box__head">
                         <h2>
                           {tab === 'reputation'
-                            ? t('Reputation per brand')
+                            ? t('Whose reputation is best?')
                             : tab === 'reach'
-                              ? t('Reach per brand')
-                              : t('Comments per brand')}
+                              ? t('Who reaches the most people?')
+                              : t('Which brand gets the most comments?')}
                         </h2>
                         <span class="sm-box__meta">{t('Last 30 days')}</span>
                       </header>

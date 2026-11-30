@@ -2,6 +2,18 @@ import type { Dict } from '../i18n.ts'
 
 export const fr: Dict = {
   strings: {
+    // Cards ask one question each.
+    'Who is talked about most?': 'De qui parle-t-on le plus ?',
+    'Which brand gets the most comments?': 'Quelle marque reçoit le plus de commentaires ?',
+    'Whose reputation is best?': 'Qui a la meilleure réputation ?',
+    'Who reaches the most people?': 'Qui touche le plus de monde ?',
+    'Which accounts were read?': 'Quels comptes ont été lus ?',
+    'What do people write about?': 'De quoi parlent les gens ?',
+    'What do people complain about?': 'De quoi les gens se plaignent-ils ?',
+    'What do people like?': 'Qu’est-ce que les gens aiment ?',
+    'How often do your words come up?': 'À quelle fréquence vos mots reviennent-ils ?',
+    'Which comments need an answer first?': 'Quels commentaires attendent une réponse en premier ?',
+    'What came in last?': 'Qu’est-ce qui est arrivé en dernier ?',
     // Update details: the corner card opened.
     'Posts checked for comments: {n}': 'Publications vérifiées : {n}',
     'Older posts with fresh numbers: {n}': 'Anciennes publications aux chiffres mis à jour : {n}',

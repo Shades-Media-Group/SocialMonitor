@@ -2,6 +2,18 @@ import type { Dict } from '../i18n.ts'
 
 export const ro: Dict = {
   strings: {
+    // Cards ask one question each.
+    'Who is talked about most?': 'Despre cine se vorbește cel mai mult?',
+    'Which brand gets the most comments?': 'Ce brand primește cele mai multe comentarii?',
+    'Whose reputation is best?': 'Cine are cea mai bună reputație?',
+    'Who reaches the most people?': 'Cine ajunge la cei mai mulți oameni?',
+    'Which accounts were read?': 'Ce conturi au fost citite?',
+    'What do people write about?': 'Despre ce scriu oamenii?',
+    'What do people complain about?': 'De ce se plâng oamenii?',
+    'What do people like?': 'Ce le place oamenilor?',
+    'How often do your words come up?': 'Cât de des apar cuvintele tale?',
+    'Which comments need an answer first?': 'Ce comentarii au nevoie primele de un răspuns?',
+    'What came in last?': 'Ce a venit ultimul?',
     // Update details: the corner card opened.
     'Posts checked for comments: {n}': 'Postări verificate pentru comentarii: {n}',
     'Older posts with fresh numbers: {n}': 'Postări mai vechi cu cifre noi: {n}',

@@ -470,7 +470,7 @@ export function Overview(v: BrandView) {
         <div class="sm-stack sm-span-6">
           <section class="sm-box sm-box--table">
             <header class="sm-box__head">
-              <h2>{t('Accounts')}</h2>
+              <h2>{t('Which accounts were read?')}</h2>
               <a class="sm-box__link" href={`/b/${brand.id}/about`}>
                 {t('Edit links')}
               </a>
@@ -530,7 +530,7 @@ export function Overview(v: BrandView) {
           <div class="sm-pair">
             <section class="sm-box">
               <header class="sm-box__head">
-                <h2>{t('What people say')}</h2>
+                <h2>{t('What do people write about?')}</h2>
                 <span class="sm-box__meta">{t('{n} sorted', { n: fmt(lSorted) })}</span>
               </header>
               <ul class="sm-bars sm-bars--split">
@@ -552,7 +552,7 @@ export function Overview(v: BrandView) {
             </section>
             <section class="sm-box">
               <header class="sm-box__head">
-                <h2>{t('Problems people name')}</h2>
+                <h2>{t('What do people complain about?')}</h2>
               </header>
               {negatives.length ? (
                 tally(negatives)
@@ -563,7 +563,7 @@ export function Overview(v: BrandView) {
               )}
               {positives.length > 0 && (
                 <>
-                  <h3 class="sm-box__sub">{t('What people like')}</h3>
+                  <h3 class="sm-box__sub">{t('What do people like?')}</h3>
                   {tally(positives, true)}
                 </>
               )}
@@ -572,7 +572,7 @@ export function Overview(v: BrandView) {
           {(ins?.watched.length ?? 0) > 0 && (
             <section class="sm-box sm-box--table">
               <header class="sm-box__head">
-                <h2>{t('Words you watch')}</h2>
+                <h2>{t('How often do your words come up?')}</h2>
                 <a class="sm-box__link" href={`/b/${brand.id}/about`}>
                   {t('Edit')}
                 </a>
@@ -627,7 +627,9 @@ export function Overview(v: BrandView) {
           class="sm-span-6"
           head={
             <header class="sm-box__head">
-              <h2>{reply.length ? t('Answer first') : t('Newest comments')}</h2>
+              <h2>
+                {reply.length ? t('Which comments need an answer first?') : t('What came in last?')}
+              </h2>
               <span class="sm-box__metas">
                 <PageSource show={hasFacebook(stream)} />
                 <a class="sm-box__link" href={`/b/${brand.id}/comments`}>

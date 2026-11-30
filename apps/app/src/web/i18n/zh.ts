@@ -2,6 +2,18 @@ import type { Dict } from '../i18n.ts'
 
 export const zh: Dict = {
   strings: {
+    // Cards ask one question each.
+    'Who is talked about most?': '谁被谈论得最多？',
+    'Which brand gets the most comments?': '哪个品牌收到的评论最多？',
+    'Whose reputation is best?': '谁的声誉最好？',
+    'Who reaches the most people?': '谁触达的人最多？',
+    'Which accounts were read?': '读取了哪些账号？',
+    'What do people write about?': '人们在写什么？',
+    'What do people complain about?': '人们在抱怨什么？',
+    'What do people like?': '人们喜欢什么？',
+    'How often do your words come up?': '你关注的词出现得有多频繁？',
+    'Which comments need an answer first?': '哪些评论最需要先回复？',
+    'What came in last?': '最近收到了什么？',
     // Update details: the corner card opened.
     'Posts checked for comments: {n}': '已检查评论的帖子：{n}',
     'Older posts with fresh numbers: {n}': '刷新数据的旧帖子：{n}',

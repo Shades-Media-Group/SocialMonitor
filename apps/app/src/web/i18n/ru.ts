@@ -2,6 +2,18 @@ import type { Dict } from '../i18n.ts'
 
 export const ru: Dict = {
   strings: {
+    // Cards ask one question each.
+    'Who is talked about most?': 'О ком говорят больше всего?',
+    'Which brand gets the most comments?': 'Какой бренд получает больше всего комментариев?',
+    'Whose reputation is best?': 'У кого лучшая репутация?',
+    'Who reaches the most people?': 'Кто охватывает больше всего людей?',
+    'Which accounts were read?': 'Какие аккаунты прочитаны?',
+    'What do people write about?': 'О чём пишут люди?',
+    'What do people complain about?': 'На что жалуются люди?',
+    'What do people like?': 'Что людям нравится?',
+    'How often do your words come up?': 'Как часто встречаются ваши слова?',
+    'Which comments need an answer first?': 'На какие комментарии ответить в первую очередь?',
+    'What came in last?': 'Что пришло последним?',
     // Update details: the corner card opened.
     'Posts checked for comments: {n}': 'Проверено публикаций: {n}',
     'Older posts with fresh numbers: {n}': 'Старых публикаций с новыми цифрами: {n}',
