@@ -340,14 +340,19 @@ function Dashboard({ me }: { me: Me }) {
             class="sm-rail__btn"
             href="/"
             aria-current={route.page === 'home' ? 'page' : undefined}
-            title={t('All brands')}
+            aria-label={t('All brands')}
+            data-tip={t('All brands')}
           >
             <Icon name="home" size={18} />
+            {brands.some((b) => (b.counts.needs_reply ?? 0) > 0) && (
+              <span class="sm-rail__dot" aria-hidden="true" />
+            )}
           </a>
           <button
             class="sm-rail__btn"
             type="button"
-            title={t('Search and jump (⌘K)')}
+            aria-label={t('Search and jump (⌘K)')}
+            data-tip={t('Search and jump (⌘K)')}
             onClick={() => setPalette(true)}
           >
             <Icon name="search" size={18} />
@@ -357,7 +362,8 @@ function Dashboard({ me }: { me: Me }) {
               class="sm-rail__btn"
               href="/people"
               aria-current={route.page === 'people' ? 'page' : undefined}
-              title={t('People')}
+              aria-label={t('People')}
+              data-tip={t('People')}
             >
               <Icon name="group" size={18} />
             </a>
@@ -367,7 +373,8 @@ function Dashboard({ me }: { me: Me }) {
               class="sm-rail__btn"
               href="/activity"
               aria-current={route.page === 'activity' ? 'page' : undefined}
-              title={t('Activity')}
+              aria-label={t('Activity')}
+              data-tip={t('Activity')}
             >
               <Icon name="lock" size={18} />
             </a>
@@ -376,7 +383,8 @@ function Dashboard({ me }: { me: Me }) {
           <button
             class="sm-rail__btn"
             type="button"
-            title={t('Settings')}
+            aria-label={t('Settings')}
+            data-tip={t('Settings')}
             onClick={() => setSettingsOpen(true)}
           >
             <Icon name="settings" size={18} />
@@ -630,12 +638,7 @@ function RunNotice({
   const [details, setDetails] = useState<number | null>(null)
   useEffect(() => setStopping(false), [running?.id])
   const sheet = details !== null && (
-    <RunActivity
-      runId={details}
-      version={version}
-      open
-      onClose={() => setDetails(null)}
-    />
+    <RunActivity runId={details} version={version} open onClose={() => setDetails(null)} />
   )
   if (running) {
     const p = readProgress(running)

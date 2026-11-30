@@ -6701,3 +6701,230 @@ a.sm-adlink:focus-visible {
   width: auto;
   min-width: 88px;
 }
+
+/* ---------------------------------------------------------------- layers (Gradient 0.19)
+   The shell in layers you could cut apart: the rail on a grey desk, the navigation panel a step
+   lighter, the page on a white sheet with a 14 px radius. Selection is raised (white, a soft
+   shadow), never a grey fill; menus float with the largest shadow. */
+.sm-shell {
+  --c-desk: var(--g-ink-100);
+  --c-desk-panel: var(--g-ink-50);
+  --c-sheet: #ffffff;
+  --c-raised: #ffffff;
+  --c-layer-gap: 8px;
+  --c-layer-radius: 14px;
+  --c-shadow-sheet: 0 0 0 1px rgb(0 0 0 / 0.04), 0 1px 2px rgb(0 0 0 / 0.04);
+  --c-shadow-raised: 0 0 0 1px rgb(0 0 0 / 0.06), 0 1px 3px rgb(0 0 0 / 0.08);
+  --c-shadow-float:
+    0 0 0 1px rgb(0 0 0 / 0.06), 0 8px 24px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.06);
+  --c-bg: var(--c-sheet);
+  --c-card: var(--c-sheet);
+  column-gap: var(--c-layer-gap);
+  padding: var(--c-layer-gap) var(--c-layer-gap) var(--c-layer-gap) 0;
+  background: var(--c-desk);
+}
+[data-theme='dark'] .sm-shell {
+  --c-desk: #0e0e10;
+  --c-desk-panel: #151518;
+  --c-sheet: #1b1b1f;
+  --c-raised: #26262b;
+  --c-head: #202025;
+  --c-shadow-sheet: 0 0 0 1px rgb(255 255 255 / 0.05);
+  --c-shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.07), 0 1px 3px rgb(0 0 0 / 0.5);
+  --c-shadow-float: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px rgb(0 0 0 / 0.6);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sm-shell {
+    --c-desk: #0e0e10;
+    --c-desk-panel: #151518;
+    --c-sheet: #1b1b1f;
+    --c-raised: #26262b;
+    --c-head: #202025;
+    --c-shadow-sheet: 0 0 0 1px rgb(255 255 255 / 0.05);
+    --c-shadow-raised: 0 0 0 1px rgb(255 255 255 / 0.07), 0 1px 3px rgb(0 0 0 / 0.5);
+    --c-shadow-float: 0 0 0 1px rgb(255 255 255 / 0.08), 0 12px 32px rgb(0 0 0 / 0.6);
+  }
+}
+html:has(.sm-shell),
+body:has(.sm-shell) {
+  background: var(--g-ink-100);
+}
+[data-theme='dark'] body:has(.sm-shell),
+[data-theme='dark'] html:has(.sm-shell) {
+  background: #0e0e10;
+}
+.sm-shell .sm-nav {
+  top: var(--c-layer-gap);
+  grid-template-columns: 60px minmax(0, 1fr);
+  height: calc(100vh - 2 * var(--c-layer-gap));
+  border-right: 0;
+  background: transparent;
+}
+.sm-shell .sm-rail {
+  padding: 6px 0 4px;
+  border-right: 0;
+  background: transparent;
+}
+.sm-shell .sm-rail__btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.sm-shell .sm-rail__btn:hover {
+  background: rgb(0 0 0 / 0.05);
+}
+.sm-shell .sm-rail__btn[aria-current='page'] {
+  background: var(--c-raised);
+  box-shadow: var(--c-shadow-raised);
+  color: var(--c-ink);
+}
+/* The name at once on hover, floating beside the rail. */
+.sm-shell .sm-rail__btn[data-tip]:is(:hover, :focus-visible)::after {
+  content: attr(data-tip);
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  z-index: 60;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--c-raised);
+  box-shadow: var(--c-shadow-float);
+  color: var(--c-text);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+/* The rail's one red: something waits for an answer. */
+.sm-shell .sm-rail__dot {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--g-red-600);
+  box-shadow: 0 0 0 2px var(--c-desk);
+}
+.sm-shell .sm-navpanel {
+  overflow: hidden;
+  border-radius: var(--c-layer-radius);
+  background: var(--c-desk-panel);
+  box-shadow: var(--c-shadow-sheet);
+}
+.sm-shell .sm-navpanel__head {
+  height: 56px;
+  padding: 0 10px 0 18px;
+  border-bottom: 0;
+}
+.sm-shell .sm-navpanel__head b {
+  font-size: 17px;
+  font-weight: 600;
+}
+.sm-shell .sm-navpanel__foot {
+  border-top: 0;
+}
+.sm-shell .sm-nav__list {
+  padding: 2px 10px 10px;
+}
+.sm-shell .sm-nav__group {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+.sm-shell .sm-nav__item {
+  min-height: 32px;
+  border-radius: 9px;
+}
+.sm-shell .sm-nav__item:hover {
+  background: rgb(0 0 0 / 0.04);
+}
+.sm-shell .sm-nav__item[aria-current='page'] {
+  background: var(--c-raised);
+  box-shadow: var(--c-shadow-raised);
+  font-weight: 500;
+}
+/* Counts are grey; one that waits for this person turns ink, never a red pill. */
+.sm-shell .sm-nav__count {
+  min-width: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--c-ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: inherit;
+}
+/* Identity is grey: initials on a grey tile, never a colour per brand or person. */
+.sm-shell .sm-nav__initial,
+.sm-shell .sm-nav__avatar {
+  background: var(--c-active);
+  color: var(--c-text-2);
+  font-weight: 500;
+}
+.sm-shell .sm-main {
+  min-height: calc(100vh - 2 * var(--c-layer-gap));
+  border-radius: var(--c-layer-radius);
+  background: var(--c-sheet);
+  box-shadow: var(--c-shadow-sheet);
+  overflow: clip;
+}
+.sm-shell .sm-page {
+  padding: 0 28px 40px;
+}
+.sm-shell .sm-pagehead {
+  min-height: 60px;
+  margin: 0 -28px 20px;
+  padding: 12px 28px;
+  background: var(--c-sheet);
+}
+.sm-shell .sm-pagehead h1 {
+  font-size: 18px;
+  font-weight: 600;
+}
+.sm-shell .sm-menu {
+  border: 0;
+  background: var(--c-raised);
+  box-shadow: var(--c-shadow-float);
+}
+/* The main action in a work tool is ink; red stays for alerts, unread and destructive actions. */
+.sm-shell .g-btn--primary {
+  background: var(--c-ink);
+  color: var(--c-sheet);
+}
+.sm-shell .g-btn--primary:hover {
+  background: color-mix(in srgb, var(--c-ink) 86%, var(--c-sheet));
+}
+[data-theme='dark'] .sm-shell :is(.sm-rail__btn, .sm-nav__item):hover {
+  background: rgb(255 255 255 / 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sm-shell :is(.sm-rail__btn, .sm-nav__item):hover {
+    background: rgb(255 255 255 / 0.06);
+  }
+}
+@media (max-width: 900px) {
+  .sm-shell {
+    column-gap: 0;
+    padding: 0;
+  }
+  .sm-shell .sm-nav {
+    top: 0;
+    height: 100vh;
+  }
+  .sm-shell .sm-navpanel {
+    border-radius: 0 var(--c-layer-radius) var(--c-layer-radius) 0;
+  }
+  .sm-shell .sm-main {
+    min-height: 100vh;
+    border-radius: 0;
+  }
+  .sm-shell .sm-page {
+    padding: 0 14px 32px;
+  }
+  .sm-shell .sm-pagehead {
+    margin: 0 -14px 12px;
+    padding: 10px 14px;
+  }
+}
