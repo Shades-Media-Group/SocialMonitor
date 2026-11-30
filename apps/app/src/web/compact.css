@@ -7036,6 +7036,36 @@ body:has(.sm-shell) {
   }
 }
 
+/* ---------------------------------------------------------------- controls at rest (rulebook 2.66)
+   Anything that acts looks like a control before the pointer reaches it: the panel head's
+   actions are round buttons with a hairline, and icons are ink, not pale grey. */
+.sm-shell .sm-navpanel__icon {
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--c-layer-line, rgb(0 0 0 / 0.1));
+  border-radius: 50%;
+  background: var(--c-raised);
+  color: var(--c-ink);
+}
+.sm-shell .sm-navpanel__icon:hover {
+  background: var(--c-hover);
+  color: var(--c-ink);
+}
+.sm-shell .sm-nav__item > svg {
+  color: var(--c-ink);
+}
+.sm-shell .sm-navpanel__head {
+  gap: 6px;
+}
+[data-theme='dark'] .sm-shell .sm-navpanel__icon {
+  border-color: rgb(255 255 255 / 0.12);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sm-shell .sm-navpanel__icon {
+    border-color: rgb(255 255 255 / 0.12);
+  }
+}
+
 /* ---------------------------------------------------------------- quiet colour (rulebook 2.65)
    The work is the colour. Identity is grey, a chart is one hue, status is a word with a dot and
    only the one that asks for action keeps its colour. Nothing heavier than 600. */
