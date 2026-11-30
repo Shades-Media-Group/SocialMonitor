@@ -421,7 +421,7 @@
   text-wrap: balance;
 }
 .sm-statement b {
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .sm-statement__act {
@@ -612,7 +612,7 @@
   height: 36px;
   border-radius: 50%;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 .sm-c--reply .sm-c__face {
@@ -1921,7 +1921,7 @@ body {
   background: var(--g-text);
   color: var(--g-bg);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-nav__name {
   flex: 1;
@@ -2067,7 +2067,7 @@ body {
 }
 .sm-kpi dd.g-num {
   font-size: 28px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
 }
@@ -2118,7 +2118,7 @@ body {
   margin: 0;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0;
 }
 .sm-box__meta {

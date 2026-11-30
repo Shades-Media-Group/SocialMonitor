@@ -1,22 +1,9 @@
 import { Illustration } from './illustration.tsx'
 import { useEffect, useState } from 'preact/hooks'
-import type { IconName } from 'shades-gradient'
 import type { AppState } from './app.tsx'
 import type { CommentRow, Network, PostRow } from './api.ts'
 import { api } from './api.ts'
-import {
-  Head,
-  Icon,
-  NetworkMark,
-  Row,
-  Scroller,
-  ago,
-  count,
-  fmt,
-  short,
-  when,
-  navigate,
-} from './ui.tsx'
+import { Head, NetworkMark, Row, Scroller, ago, count, fmt, short, when, navigate } from './ui.tsx'
 import { usePref } from './prefs.ts'
 import { MoodStrip, PostDrawer } from './social.tsx'
 import { CommentList } from './views/comments.tsx'
@@ -165,19 +152,14 @@ export function Home({
                 <div class="sm-ga__cards sm-hometabs" role="tablist" aria-label={t('Show')}>
                   {(
                     [
-                      ['brands', 'grid', t('Brands'), fmt(brands.length)],
-                      ['comments', 'chat', t('Comments'), fmt(sum('comments'))],
-                      ['waiting', 'schedule', t('Waiting for an answer'), fmt(waitingAll)],
-                      [
-                        'reputation',
-                        'star',
-                        t('Average reputation'),
-                        avgRep == null ? '–' : `${avgRep}`,
-                      ],
-                      ['reach', 'visibility', t('Reach'), short(sum('reach'))],
-                      ['posts', 'image', t('Posts'), fmt(sum('posts'))],
-                    ] as [Tab, IconName, string, string][]
-                  ).map(([k, icon, label, value]) => (
+                      ['brands', t('Brands'), fmt(brands.length)],
+                      ['comments', t('Comments'), fmt(sum('comments'))],
+                      ['waiting', t('Waiting for an answer'), fmt(waitingAll)],
+                      ['reputation', t('Average reputation'), avgRep == null ? '–' : `${avgRep}`],
+                      ['reach', t('Reach'), short(sum('reach'))],
+                      ['posts', t('Posts'), fmt(sum('posts'))],
+                    ] as [Tab, string, string][]
+                  ).map(([k, label, value]) => (
                     <button
                       type="button"
                       role="tab"
@@ -185,9 +167,7 @@ export function Home({
                       class="sm-ga__card"
                       onClick={() => setTab(k)}
                     >
-                      <span class="sm-ga__label">
-                        <Icon name={icon} size={14} /> {label}
-                      </span>
+                      <span class="sm-ga__label">{label}</span>
                       <span
                         class={`sm-ga__value g-num${k === 'waiting' && waitingAll ? ' sm-hot' : ''}`}
                       >

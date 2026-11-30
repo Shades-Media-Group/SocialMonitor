@@ -181,7 +181,7 @@ body:has(.sm-shell) {
 .sm-navpanel__head b {
   flex: 1;
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 .sm-navpanel__icon {
@@ -253,7 +253,7 @@ body:has(.sm-shell) {
   background: var(--g-red-600);
   color: #fff;
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 18px;
   text-align: center;
 }
@@ -310,7 +310,7 @@ body:has(.sm-shell) {
   background: var(--g-blue-100);
   color: var(--g-blue-700);
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* ---------------------------------------------------------------- page header */
@@ -337,7 +337,7 @@ body:has(.sm-shell) {
 .sm-shell .sm-pagehead h1 {
   font-family: inherit;
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 30px;
   letter-spacing: -0.01em;
 }
@@ -494,7 +494,7 @@ body:has(.sm-shell) {
 .sm-shell .sm-box__head h2 {
   font-family: inherit;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: 0;
 }
 .sm-shell .sm-box__head + * {
@@ -515,7 +515,7 @@ body:has(.sm-shell) {
 .sm-shell .sm-box__sub {
   margin: 6px 0 0;
   font-size: 12px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 /* ---------------------------------------------------------------- 12-column grid */
@@ -629,7 +629,7 @@ body:has(.sm-shell) {
 }
 .sm-kpi__value .g-num {
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
@@ -654,7 +654,7 @@ body:has(.sm-shell) {
   background: var(--c-hover);
   color: var(--c-text-2);
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .sm-delta.is-good {
@@ -866,7 +866,7 @@ body:has(.sm-shell) {
 .sm-donut__total {
   fill: var(--g-text);
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-donut__cap {
   fill: var(--g-text-3);
@@ -1692,7 +1692,7 @@ body:has(.sm-shell) {
 .sm-shell .sm-report__text h1 {
   font-family: inherit;
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-shell .sm-report__text h2 {
   font-family: inherit;
@@ -1714,7 +1714,7 @@ body:has(.sm-shell) {
 .sm-shell .sm-empty__title {
   font-family: inherit;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-shell .sm-empty__body {
   font-size: 12.5px;
@@ -1752,7 +1752,7 @@ body:has(.sm-shell) {
   margin: 0;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-sec__meta {
   flex: 1;
@@ -1829,7 +1829,7 @@ body:has(.sm-shell) {
 .sm-acct__stats dd {
   margin: 0;
   font-size: 16px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-acct__stats .sm-hot {
   color: var(--g-red-600);
@@ -1910,7 +1910,7 @@ body:has(.sm-shell) {
   background: var(--g-red-600);
   color: #fff;
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-postcard2__body {
   display: grid;
@@ -2041,7 +2041,7 @@ body:has(.sm-shell) {
 .sm-shell .sm-sheet__head h2 {
   font-family: inherit;
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.01em;
 }
 
@@ -2079,7 +2079,7 @@ body:has(.sm-shell) {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-cal__grid {
   display: grid;
@@ -2140,7 +2140,7 @@ body:has(.sm-shell) {
   background: var(--c-card);
   color: var(--c-text);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 16px;
   text-align: center;
   box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
@@ -2154,7 +2154,7 @@ body:has(.sm-shell) {
   background: var(--c-hover);
   color: var(--c-text-2);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 .sm-cal__badge.is-up {
@@ -2199,7 +2199,7 @@ body:has(.sm-shell) {
 .sm-cal__tile b {
   align-self: end;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-cal__legend {
   display: flex;
@@ -2240,7 +2240,7 @@ body:has(.sm-shell) {
 .sm-daypop__head h2 {
   margin: 0;
   font-size: 13.5px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-daypop__stats {
   display: grid;
@@ -2268,7 +2268,7 @@ body:has(.sm-shell) {
 .sm-daypop__stats dd {
   margin: 0;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-daypop__posts {
   display: grid;
@@ -2409,7 +2409,7 @@ body:has(.sm-shell) {
   height: 34px;
   border-radius: 50%;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-b--reply .sm-b__avatar {
   width: 28px;
@@ -2474,7 +2474,7 @@ body:has(.sm-shell) {
 .sm-b__meta b {
   color: var(--c-text);
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-b__own {
   display: inline-flex;
@@ -2515,7 +2515,7 @@ body:has(.sm-shell) {
   background: var(--c-card);
   color: var(--c-text-2);
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 600;
   box-shadow:
     0 0 0 1px var(--c-line),
     0 1px 2px rgb(0 0 0 / 0.06);
@@ -2833,7 +2833,7 @@ body:has(.sm-shell) {
   border: 0;
   font: inherit;
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 600;
   cursor: pointer;
 }
 .sm-tag--edit:hover,
@@ -2919,7 +2919,7 @@ body:has(.sm-shell) {
   margin-right: 4px;
   color: var(--c-text-3);
   font-size: 10.5px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 /* A comment reads like it does in the apps: the photo, then a bubble holding the name and the
@@ -2952,7 +2952,7 @@ body:has(.sm-shell) {
   overflow: hidden;
   color: inherit;
   font-size: 12.5px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -2965,7 +2965,7 @@ a.sm-b__name:hover {
   border-radius: 4px;
   background: rgb(255 255 255 / 0.16);
   font-size: 10.5px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 16px;
 }
 .sm-shell .sm-b__text {
@@ -3131,7 +3131,7 @@ a.sm-b__avatar:hover {
 }
 .sm-shell .sm-body .sm-kpi__value .g-num {
   font-size: 24px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-shell .sm-body .sm-spark__line {
   stroke: var(--c-text-2);
@@ -3245,7 +3245,7 @@ a.sm-b__avatar:hover {
 }
 .sm-ga__value {
   font-size: 22px;
-  font-weight: 650;
+  font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
@@ -3546,7 +3546,7 @@ a.sm-person[href]:hover .sm-person__name {
 .sm-shell .sm-nav__brand.is-open > .sm-nav__item,
 .sm-shell .sm-nav__brand.is-open > .sm-nav__item[aria-current='page'] {
   background: none;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-shell .sm-nav__brand.is-open > .sm-nav__item:hover {
   background: var(--c-hover);
@@ -3568,14 +3568,14 @@ a.sm-person[href]:hover .sm-person__name {
   background: var(--c-card);
   color: var(--c-text-2);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
 }
 .sm-sec__title {
   margin: 6px 0 0;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 650;
+  font-weight: 600;
 }
 
 /* ---------------------------------------------------------------- the report on paper (PDF) */
@@ -3614,7 +3614,7 @@ a.sm-person[href]:hover .sm-person__name {
   margin: 0;
   font-family: inherit;
   font-size: 22px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 .sm-pr__title p,
@@ -3644,7 +3644,7 @@ a.sm-person[href]:hover .sm-person__name {
 }
 .sm-pr__fig b {
   font-size: 19px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
 }
 .sm-pr__chg {
@@ -3654,7 +3654,7 @@ a.sm-person[href]:hover .sm-person__name {
   background: #eceef2;
   color: var(--c-text-2);
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-pr__chg.is-good {
   background: #e3f4ec;
@@ -3676,7 +3676,7 @@ a.sm-person[href]:hover .sm-person__name {
   margin: 0;
   font-family: inherit;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-pr__two {
   display: grid;
@@ -3748,7 +3748,7 @@ a.sm-person[href]:hover .sm-person__name {
   padding: 0 7px;
   border-radius: 999px;
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-pill-c--bad {
   background: #fde8eb;
@@ -3974,7 +3974,7 @@ a.sm-person[href]:hover .sm-person__name {
   margin-right: 5px;
   color: var(--c-text-3);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-shell .sm-thread > li {
   padding: 12px 0;
@@ -4060,7 +4060,7 @@ a.sm-person[href]:hover .sm-person__name {
 .sm-daypop__pstats dd {
   margin: 0;
   font-size: 12.5px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-daypop .sm-thread > li {
   padding: 8px 0;
@@ -4128,7 +4128,7 @@ a.sm-person[href]:hover .sm-person__name {
 .sm-postcard2__stats dd {
   margin: 0;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-wall--5 .sm-postcard2__stats,
 .sm-wall--6 .sm-postcard2__stats {
@@ -4211,7 +4211,7 @@ a.sm-person[href]:hover .sm-person__name {
 .sm-line__spike text {
   fill: var(--sm-c-complaint, #c4314b);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-tip__odd {
   color: var(--sm-c-complaint, #c4314b);
@@ -4242,7 +4242,7 @@ a.sm-person[href]:hover .sm-person__name {
   margin: 14px 0 2px;
   color: #16181d;
   font-size: 30px;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.025em;
   line-height: 1.1;
 }
@@ -4613,7 +4613,7 @@ p.sm-postcamps .sm-postcamps__label {
 .sm-brand-row__main h2 {
   margin: 0;
   font-size: 13.5px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-brand-row__main p {
   margin: 0;
@@ -4993,7 +4993,7 @@ p.sm-postcamps .sm-postcamps__label {
   padding-top: 16px;
   border-top: 1px solid var(--c-line, #e4e6ea);
   font-size: 13.5px;
-  font-weight: 650;
+  font-weight: 600;
 }
 /* The same break with a quiet note at its end, such as where the posts come from. */
 .sm-shell .sm-section.sm-section-head {
@@ -5073,7 +5073,7 @@ p.sm-postcamps .sm-postcamps__label {
 }
 .sm-stats__best {
   color: var(--g-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-stats .sm-swatch {
   display: inline-block;
@@ -5112,7 +5112,7 @@ p.sm-postcamps .sm-postcamps__label {
 }
 th[aria-sort] .sm-sortbtn {
   color: var(--g-text);
-  font-weight: 650;
+  font-weight: 600;
 }
 th[aria-sort='descending'] .sm-sortbtn::after {
   content: ' ↓';
@@ -5229,7 +5229,7 @@ th[aria-sort='ascending'] .sm-sortbtn::after {
 }
 .sm-cmp td b {
   color: var(--g-text);
-  font-weight: 700;
+  font-weight: 600;
 }
 .sm-cmp__brand {
   display: inline-flex;
@@ -6163,7 +6163,7 @@ a.sm-adlink:focus-visible {
 .sm-addlg__sub {
   margin: 10px 0 0;
   font-size: 13px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-addl {
   display: grid;
@@ -6383,7 +6383,7 @@ a.sm-adlink:focus-visible {
   gap: 10px;
   margin: 0 0 12px;
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 600;
 }
 .sm-stday__head::first-letter {
   text-transform: uppercase;
@@ -6926,5 +6926,234 @@ body:has(.sm-shell) {
   .sm-shell .sm-pagehead {
     margin: 0 -14px 12px;
     padding: 10px 14px;
+  }
+}
+
+/* ---------------------------------------------------------------- quiet colour (rulebook 2.65)
+   The work is the colour. Identity is grey, a chart is one hue, status is a word with a dot and
+   only the one that asks for action keeps its colour. Nothing heavier than 600. */
+.sm-shell {
+  --c-chart: var(--g-blue-600);
+}
+[data-theme='dark'] .sm-shell {
+  --c-chart: var(--g-blue-400);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .sm-shell {
+    --c-chart: var(--g-blue-400);
+  }
+}
+/* The number row: a figure over its label, the chosen one underlined in ink. */
+.sm-shell .sm-ga__cards,
+.sm-shell .sm-hometabs {
+  display: flex;
+  gap: 36px;
+  margin: 0 0 4px;
+  padding: 0;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--c-line);
+  border-radius: 0;
+  background: none;
+  scrollbar-width: none;
+}
+.sm-shell .sm-hometabs {
+  margin-bottom: 24px;
+}
+.sm-shell .sm-ga__card {
+  flex: none;
+  gap: 0;
+  padding: 6px 0 12px;
+  background: none;
+  box-shadow: none;
+}
+.sm-shell .sm-ga__card:hover,
+.sm-shell .sm-ga__card[aria-selected='true'] {
+  background: none;
+}
+.sm-shell .sm-ga__card:hover .sm-ga__value {
+  text-decoration: underline;
+  text-decoration-color: var(--c-line);
+  text-underline-offset: 4px;
+}
+.sm-shell .sm-ga__card[aria-selected='true']::after {
+  inset: auto 0 -1px 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--c-ink);
+}
+.sm-shell .sm-ga__value {
+  order: -1;
+  color: var(--c-text);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.sm-shell .sm-ga__label {
+  color: var(--c-text-2);
+  font-size: 12.5px;
+  font-weight: 400;
+}
+/* A figure that waits for this person is ink and a step heavier, never red. */
+.sm-shell .sm-hot,
+.sm-shell .sm-ga__value.sm-hot {
+  color: var(--c-ink);
+  font-weight: 600;
+}
+.sm-shell .sm-ga__value.sm-hot {
+  font-weight: 500;
+}
+/* One card per question: white, a hairline, 10 px radius, 20 × 24 px padding, no shadow. */
+.sm-shell .sm-box {
+  --c-pad: 24px;
+  padding-bottom: 20px;
+}
+.sm-shell .sm-box__head {
+  min-height: 52px;
+  border-bottom: 0;
+}
+.sm-shell .sm-box__head h2 {
+  font-size: 14px;
+  font-weight: 500;
+}
+.sm-shell .sm-box__sub {
+  font-weight: 500;
+}
+.sm-shell .sm-layout {
+  gap: 24px;
+}
+/* One hue per chart: brands and kinds of comment are steps of the same colour. */
+.sm-shell .sm-bars__fill[class*='sm-c-'],
+.sm-shell .sm-netbars__track > span[class*='sm-c-'] {
+  background: var(--c-chart);
+}
+.sm-shell .sm-donut__seg[class*='sm-c-'] {
+  stroke: var(--c-chart);
+}
+.sm-shell .sm-swatch[class*='sm-c-'] {
+  background: var(--c-chart);
+}
+.sm-shell :is(.sm-donut__seg, .sm-swatch):is(.sm-c-b1, .sm-c-question) {
+  opacity: 0.7;
+}
+.sm-shell :is(.sm-donut__seg, .sm-swatch):is(.sm-c-b2, .sm-c-suggestion) {
+  opacity: 0.5;
+}
+.sm-shell :is(.sm-donut__seg, .sm-swatch):is(.sm-c-b3, .sm-c-praise) {
+  opacity: 0.36;
+}
+.sm-shell :is(.sm-donut__seg, .sm-swatch):is(.sm-c-b4, .sm-c-other) {
+  opacity: 0.24;
+}
+.sm-shell :is(.sm-donut__seg, .sm-swatch).sm-c-b5 {
+  opacity: 0.16;
+}
+/* Status: a grey word and a 6 px dot; only "needs you" keeps its colour and ink text. */
+.sm-shell .sm-status::before {
+  width: 6px;
+  height: 6px;
+  background: var(--c-text-3);
+}
+.sm-shell .sm-status--ok::before {
+  background: var(--g-green-600);
+}
+.sm-shell .sm-status--error {
+  color: var(--c-ink);
+  font-weight: 500;
+}
+.sm-shell .sm-status--error::before {
+  background: var(--g-red-600);
+}
+/* Brand pages: cards are white sheets with a hairline, not grey blocks. */
+.sm-shell .sm-body {
+  --blk: var(--c-sheet);
+  --blk-2: var(--c-line-2);
+}
+[data-theme='dark'] .sm-shell .sm-body {
+  --blk: var(--c-sheet);
+  --blk-2: #232328;
+}
+.sm-shell .sm-body :is(.sm-box, .sm-kpis, .sm-acct, .sm-runs, .sm-report) {
+  border: 1px solid var(--c-line);
+}
+.sm-shell .sm-bars__fill,
+.sm-shell .sm-bars--good .sm-bars__fill {
+  background: var(--c-chart);
+}
+/* Deltas keep their colour, small and beside the number, without a pill. */
+.sm-shell .sm-delta,
+.sm-shell .sm-delta:is(.is-good, .is-bad) {
+  padding: 0;
+  background: none;
+  font-weight: 500;
+}
+/* A comment's kind is a grey label; only waiting and overdue keep their colour. */
+.sm-shell
+  .sm-tag:is(
+    .sm-tag--complaint,
+    .sm-tag--bad,
+    .sm-tag--praise,
+    .sm-tag--good,
+    .sm-tag--question,
+    .sm-tag--suggestion,
+    .sm-tag--done
+  ) {
+  background: var(--c-sheet);
+  color: var(--c-text-2);
+  box-shadow: 0 0 0 1px var(--c-line);
+}
+.sm-shell .sm-tag {
+  font-weight: 500;
+}
+/* The navigation: grey initials, a hairline down the open brand, the chosen page raised. */
+.sm-shell .sm-nav__brand .sm-nav__initial {
+  background: var(--c-active);
+  color: var(--c-text-2);
+}
+.sm-shell .sm-nav__brand.is-open::before {
+  background: var(--c-line);
+}
+.sm-shell .sm-nav__brand.is-open > .sm-nav__item,
+.sm-shell .sm-nav__brand.is-open > .sm-nav__item[aria-current='page'] {
+  font-weight: 500;
+}
+.sm-shell .sm-nav__brand.is-open .sm-nav__sub .sm-nav__item[aria-current='page'],
+.sm-shell .sm-nav__item[aria-current='page'] {
+  background: var(--c-raised);
+  box-shadow: var(--c-shadow-raised);
+}
+.sm-shell .sm-donut__legend li {
+  gap: 10px;
+}
+/* A label on a comment is grey; waiting and overdue keep their colour, since they ask for action. */
+.sm-shell .sm-word:not(.sm-word--wait, .sm-word--late) {
+  --tone: var(--c-text-3);
+  font-weight: 500;
+}
+.sm-shell .sm-bars__track,
+.sm-shell .sm-body .sm-bars__track {
+  background: var(--c-line-2);
+}
+.sm-shell .sm-box__meta {
+  white-space: nowrap;
+}
+.sm-shell .sm-donut {
+  grid-template-columns: 112px minmax(0, 1fr);
+}
+/* Roles and quiet states are grey labels; red and amber stay for what asks for action. */
+.sm-shell .sm-badge:not(.sm-badge--red, .sm-badge--amber) {
+  background: var(--c-hover);
+  color: var(--c-text-2);
+  font-weight: 500;
+}
+/* The number row carries figures, not icons. */
+.sm-shell .sm-ga__label > :is(svg, .g-icon) {
+  display: none;
+}
+.sm-shell .sm-ga__report > .sm-ga__cards {
+  padding: 0 24px;
+}
+@media (max-width: 900px) {
+  .sm-shell .sm-ga__report > .sm-ga__cards {
+    padding: 0 16px;
   }
 }
