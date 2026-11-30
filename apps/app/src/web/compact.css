@@ -7091,6 +7091,24 @@ body:has(.sm-shell) {
   }
 }
 
+/* ---------------------------------------------------------------- choice rows (rulebook 2.66)
+   A row of choices never scrolls sideways or wraps: when it doesn't fit, it turns icon-only
+   and only the picked one keeps its name. */
+.sm-shell .sm-seg {
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+.sm-shell .sm-seg button {
+  flex: none;
+}
+.sm-shell
+  .sm-seg[data-tight]
+  button[aria-checked='false']:has(> :is(svg, .sm-icon, .sm-net))
+  > .sm-seg__text {
+  display: none;
+}
+
 /* ---------------------------------------------------------------- quiet colour (rulebook 2.65)
    The work is the colour. Identity is grey, a chart is one hue, status is a word with a dot and
    only the one that asks for action keeps its colour. Nothing heavier than 600. */

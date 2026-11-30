@@ -1,4 +1,4 @@
-import type { ComponentChildren } from 'preact'
+import type { ComponentChildren, JSX } from 'preact'
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks'
 import type { IconName } from 'shades-gradient'
 import { renderIcon } from 'shades-gradient'
@@ -239,6 +239,38 @@ export const PageSource = ({ show }: { show: boolean }) =>
 export const hasFacebook = (rows: { network: Network }[]) =>
   rows.some((x) => x.network === 'facebook')
 
+/**
+ * A row of choices that doesn't fit its width turns icon-only, the picked one still named. It
+ * never scrolls sideways or wraps. Put it on the row; buttons need an icon and a `.sm-seg__text`.
+ */
+export function useTight<E extends HTMLElement>() {
+  const ref = useRef<E>(null)
+  useLayoutEffect(() => {
+    const el = ref.current
+    if (!el || typeof ResizeObserver === 'undefined') return
+    const check = () => {
+      delete el.dataset.tight
+      if (el.scrollWidth > el.clientWidth + 1) el.dataset.tight = ''
+    }
+    const sizes = new ResizeObserver(check)
+    sizes.observe(el)
+    const picks = new MutationObserver(check)
+    picks.observe(el, { subtree: true, attributeFilter: ['aria-checked'], childList: true })
+    check()
+    return () => {
+      sizes.disconnect()
+      picks.disconnect()
+    }
+  }, [])
+  return ref
+}
+
+/** A row of choices that never scrolls sideways: see useTight. */
+export function TightRow(props: JSX.HTMLAttributes<HTMLDivElement>) {
+  const ref = useTight<HTMLDivElement>()
+  return <div ref={ref} {...props} />
+}
+
 export function Segmented<T extends string>({
   value,
   options,
@@ -246,15 +278,25 @@ export function Segmented<T extends string>({
   label,
 }: {
   value: T
-  options: [T, string][]
+  /** Value, name and, for rows that may not fit, an icon. */
+  options: [T, string, IconName?][]
   onChange: (v: T) => void
   label: string
 }) {
+  const ref = useTight<HTMLDivElement>()
   return (
-    <div class="g-segmented sm-seg" role="radiogroup" aria-label={label}>
-      {options.map(([v, text]) => (
-        <button type="button" role="radio" aria-checked={v === value} onClick={() => onChange(v)}>
-          {text}
+    <div ref={ref} class="g-segmented sm-seg" role="radiogroup" aria-label={label}>
+      {options.map(([v, text, icon]) => (
+        <button
+          type="button"
+          role="radio"
+          aria-checked={v === value}
+          aria-label={icon ? text : undefined}
+          title={icon ? text : undefined}
+          onClick={() => onChange(v)}
+        >
+          {icon && <Icon name={icon} size={14} />}
+          <span class="sm-seg__text">{text}</span>
         </button>
       ))}
     </div>

@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks'
 import type { AppState, BrandView, Tab } from './app.tsx'
 import { TABS } from './app.tsx'
 import type { BrandRow, Network } from './api.ts'
-import { Head, Icon, Menu, NETWORK_NAME, NetworkMark } from './ui.tsx'
+import { Head, Icon, Menu, NETWORK_NAME, NetworkMark, TightRow } from './ui.tsx'
 import { t } from './i18n.ts'
 import { usePref } from './prefs.ts'
 import { Overview } from './views/overview.tsx'
@@ -64,14 +64,17 @@ export function BrandPage(props: AppState & { brand: BrandRow; tab: Tab }) {
         {hasFilters && (
           <>
             {nets.length > 1 && (
-              <div class="g-segmented sm-seg" role="radiogroup" aria-label={t('Network')}>
+              <TightRow class="g-segmented sm-seg" role="radiogroup" aria-label={t('Network')}>
                 <button
                   type="button"
                   role="radio"
                   aria-checked={view.network === ''}
+                  aria-label={t('All networks')}
+                  title={t('All networks')}
                   onClick={() => setNetwork('')}
                 >
-                  {t('All networks')}
+                  <Icon name="grid" size={14} />
+                  <span class="sm-seg__text">{t('All networks')}</span>
                 </button>
                 {(['instagram', 'facebook', 'tiktok'] as const)
                   .filter((n) => nets.includes(n))
@@ -80,13 +83,15 @@ export function BrandPage(props: AppState & { brand: BrandRow; tab: Tab }) {
                       type="button"
                       role="radio"
                       aria-checked={view.network === n}
+                      aria-label={NETWORK_NAME[n]}
+                      title={NETWORK_NAME[n]}
                       onClick={() => setNetwork(n)}
                     >
                       <NetworkMark network={n} size={14} />
-                      <span>{NETWORK_NAME[n]}</span>
+                      <span class="sm-seg__text">{NETWORK_NAME[n]}</span>
                     </button>
                   ))}
-              </div>
+              </TightRow>
             )}
             {(tab === 'overview' ||
               tab === 'posts' ||

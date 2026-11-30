@@ -850,8 +850,6 @@
 }
 .sm-toolbar > .g-segmented {
   max-width: 100%;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .sm-toolbar .sm-seg button {
   white-space: nowrap;

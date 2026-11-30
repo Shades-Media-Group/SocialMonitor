@@ -622,12 +622,12 @@ export function Comments({
           value={filter}
           onChange={setFilter}
           options={[
-            ['all', t('All')],
-            ['reply', t('To answer')],
-            ['urgent', t('Urgent')],
-            ['complaint', t('Complaints')],
-            ['question', t('Questions')],
-            ['praise', t('Praise')],
+            ['all', t('All'), 'grid'],
+            ['reply', t('To answer'), 'chat'],
+            ['urgent', t('Urgent'), 'warning'],
+            ['complaint', t('Complaints'), 'error'],
+            ['question', t('Questions'), 'help'],
+            ['praise', t('Praise'), 'favorite'],
           ]}
         />
         <select
