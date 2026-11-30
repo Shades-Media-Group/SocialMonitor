@@ -2540,3 +2540,22 @@ td.sm-hot {
 .sm-accounts__do .sm-textbtn {
   white-space: nowrap;
 }
+
+/* Settings as a page: its parts one under another, the person's own first, each with a title. */
+.sm-settings__part {
+  max-width: 760px;
+  padding: 4px 0 28px;
+  scroll-margin-top: 16px;
+}
+.sm-settings__part + .sm-settings__part {
+  padding-top: 24px;
+  border-top: 1px solid var(--c-line);
+}
+.sm-settings__part > h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.sm-settings .sm-credit {
+  max-width: 760px;
+}

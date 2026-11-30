@@ -3,7 +3,8 @@ import type { AppState } from './app.tsx'
 import { ApiError, api } from './api.ts'
 import type { Second, SecondOptions } from './auth.tsx'
 import { SecondFields, firstSecond, secondBody } from './auth.tsx'
-import { NETWORK_NAME, Row, Segmented, Sheet, ago, count, when } from './ui.tsx'
+import type { ComponentChildren } from 'preact'
+import { Head, NETWORK_NAME, Row, Segmented, ago, count, when } from './ui.tsx'
 import { JsonPanel } from './json.tsx'
 import { Accounts } from './accounts.tsx'
 import { TwoStep } from './security.tsx'
@@ -22,14 +23,42 @@ interface Settings {
 
 type Theme = 'light' | 'dark' | 'auto'
 
-export function SettingsSheet({
-  open,
-  onClose,
+/** The settings page's parts, in the order its panel lists them: the person's own first. */
+export const SETTINGS_PARTS = [
+  ['general', 'General'],
+  ['account', 'Sign-in security'],
+  ['workspace', 'Workspace'],
+] as const
+
+// Module-level, so the fields inside keep their focus when the page re-renders.
+const Frame = ({
+  actions,
+  children,
+}: {
+  actions?: ComponentChildren
+  children: ComponentChildren
+}) => (
+  <main class="sm-page sm-settings">
+    <Head title={t('Settings')} actions={actions} />
+    {children}
+  </main>
+)
+const Part = ({ id, children }: { id: string; children: ComponentChildren }) => (
+  <section class="sm-settings__part" id={`settings-${id}`}>
+    <h2>{t(SETTINGS_PARTS.find(([k]) => k === id)?.[1] ?? '')}</h2>
+    {children}
+  </section>
+)
+
+/** Settings as a page of its own, opened from the rail's gear. */
+export function SettingsPage({
   notify,
   reload,
   mode,
   me,
-}: AppState & { open: boolean; onClose: () => void }) {
+  actions,
+}: AppState & { actions?: ComponentChildren }) {
+  const open = true
   const [s, setS] = useState<Settings | null>(null)
   const [theme, setTheme] = useState<Theme>(
     () => (document.documentElement.dataset.theme as Theme) || 'light',
@@ -48,7 +77,7 @@ export function SettingsSheet({
         .get<Record<string, boolean>>('/api/browser/status')
         .then(setSigned)
         .catch(() => setSigned(null))
-  }, [open])
+  }, [])
 
   const chooseTheme = (t: Theme) => {
     setTheme(t)
@@ -89,7 +118,7 @@ export function SettingsSheet({
 
   if (mode === 'json' && s)
     return (
-      <Sheet open={open} title={t('Settings')} onClose={onClose}>
+      <Frame actions={actions}>
         <JsonPanel
           value={{ theme, gap_hours: s.gap_hours, keep_days: s.keep_days, analyzer: s.analyzer }}
           note={t(
@@ -103,140 +132,152 @@ export function SettingsSheet({
             return t('Saved.')
           }}
         />
-      </Sheet>
+      </Frame>
     )
 
   return (
-    <Sheet open={open} title={t('Settings')} onClose={onClose}>
-      <Row label={t('Language')}>
-        <select
-          class="g-select sm-select-sm"
-          aria-label={t('Language')}
-          value={lang}
-          onChange={async (e) => {
-            const l = (e.target as HTMLSelectElement).value as Lang
-            setPref('lang', l)
-            await flushPrefs()
-            setLang(l)
-          }}
-        >
-          {LANGS.map(([l, name]) => (
-            <option value={l}>{name}</option>
-          ))}
-        </select>
-      </Row>
-      <Row label={t('Theme')}>
-        <Segmented
-          label={t('Theme')}
-          value={theme}
-          onChange={chooseTheme}
-          options={[
-            ['light', t('Light')],
-            ['dark', t('Dark')],
-            ['auto', t('Automatic')],
-          ]}
-        />
-      </Row>
-      <Account me={me} notify={notify} />
-      <TwoStep open={open} notify={notify} superAdmin={me.super} />
-      <Row label={t('Devices')}>
-        <Devices open={open} notify={notify} />
-      </Row>
-      {me.super && s && (
-        <>
-          <Row label={t('Gap')} hint={t('hours between updates that use a signed-in network')}>
-            <input
-              class="g-input sm-input-num"
-              type="number"
-              min={4}
-              max={48}
-              value={s.gap_hours}
-              onChange={(e) => save({ gap_hours: Number((e.target as HTMLInputElement).value) })}
-            />
-          </Row>
-          <Row label={t('Keep')} hint={t('days of comments; older ones are deleted')}>
-            <input
-              class="g-input sm-input-num"
-              type="number"
-              min={7}
-              max={3650}
-              value={s.keep_days}
-              onChange={(e) => save({ keep_days: Number((e.target as HTMLInputElement).value) })}
-            />
-          </Row>
-          <Row label={t('AI')} hint={s.analyzer_status}>
-            <Segmented
-              label={t('AI')}
-              value={s.analyzer}
-              onChange={(analyzer) => save({ analyzer })}
-              options={[
-                ['auto', t('Automatic')],
-                ['claude', 'Claude Code'],
-                ['api', t('API key')],
-              ]}
-            />
-          </Row>
-        </>
-      )}
-      {me.super && (
-        <>
-          <Row
-            label={t('Sign in')}
-            hint={`${
-              signed && !signed.busy
-                ? t('Signed in: {networks}.', {
-                    networks:
-                      (['tiktok', 'instagram', 'facebook'] as const)
-                        .filter((n) => signed[n])
-                        .map((n) => NETWORK_NAME[n])
-                        .join(', ') || t('none yet'),
-                  }) + ' '
-                : ''
-            }${t("Opens SocialMonitor's own Chrome window. Sign in by hand; the app never sees passwords.")}`}
+    <Frame actions={actions}>
+      <Part id="general">
+        <Row label={t('Language')}>
+          <select
+            class="g-select sm-select-sm"
+            aria-label={t('Language')}
+            value={lang}
+            onChange={async (e) => {
+              const l = (e.target as HTMLSelectElement).value as Lang
+              setPref('lang', l)
+              await flushPrefs()
+              setLang(l)
+            }}
           >
-            <button
-              class="g-btn g-btn--sm"
-              type="button"
-              onClick={() =>
-                api
-                  .post('/api/browser/sign-in')
-                  .then(() => notify(t('Sign in in the window that opened, then close it.')))
-                  .catch((e: Error) => notify(e.message))
-              }
-            >
-              {t('Sign in to networks')}
-            </button>
-          </Row>
-          <Row label={t('Saved accounts')}>
-            <Accounts notify={notify} />
-          </Row>
-          <Row label={t('Data')}>
-            <div class="sm-inline">
-              <a class="g-btn g-btn--sm" href="/api/export" download>
-                {t('Export everything')}
-              </a>
-              <button
-                class="g-btn g-btn--ghost g-btn--sm"
-                type="button"
-                onClick={() => file.current?.click()}
+            {LANGS.map(([l, name]) => (
+              <option value={l}>{name}</option>
+            ))}
+          </select>
+        </Row>
+        <Row label={t('Theme')}>
+          <Segmented
+            label={t('Theme')}
+            value={theme}
+            onChange={chooseTheme}
+            options={[
+              ['light', t('Light')],
+              ['dark', t('Dark')],
+              ['auto', t('Automatic')],
+            ]}
+          />
+        </Row>
+      </Part>
+      <Part id="account">
+        <Account me={me} notify={notify} />
+        <TwoStep open={open} notify={notify} superAdmin={me.super} />
+        <Row label={t('Devices')}>
+          <Devices open={open} notify={notify} />
+        </Row>
+      </Part>
+      {me.super && (
+        <Part id="workspace">
+          {s && (
+            <>
+              <Row label={t('Gap')} hint={t('hours between updates that use a signed-in network')}>
+                <input
+                  class="g-input sm-input-num"
+                  type="number"
+                  min={4}
+                  max={48}
+                  value={s.gap_hours}
+                  onChange={(e) =>
+                    save({ gap_hours: Number((e.target as HTMLInputElement).value) })
+                  }
+                />
+              </Row>
+              <Row label={t('Keep')} hint={t('days of comments; older ones are deleted')}>
+                <input
+                  class="g-input sm-input-num"
+                  type="number"
+                  min={7}
+                  max={3650}
+                  value={s.keep_days}
+                  onChange={(e) =>
+                    save({ keep_days: Number((e.target as HTMLInputElement).value) })
+                  }
+                />
+              </Row>
+              <Row label={t('AI')} hint={s.analyzer_status}>
+                <Segmented
+                  label={t('AI')}
+                  value={s.analyzer}
+                  onChange={(analyzer) => save({ analyzer })}
+                  options={[
+                    ['auto', t('Automatic')],
+                    ['claude', 'Claude Code'],
+                    ['api', t('API key')],
+                  ]}
+                />
+              </Row>
+            </>
+          )}
+          {
+            <>
+              <Row
+                label={t('Sign in')}
+                hint={`${
+                  signed && !signed.busy
+                    ? t('Signed in: {networks}.', {
+                        networks:
+                          (['tiktok', 'instagram', 'facebook'] as const)
+                            .filter((n) => signed[n])
+                            .map((n) => NETWORK_NAME[n])
+                            .join(', ') || t('none yet'),
+                      }) + ' '
+                    : ''
+                }${t("Opens SocialMonitor's own Chrome window. Sign in by hand; the app never sees passwords.")}`}
               >
-                {t('Import')}
-              </button>
-              <input
-                ref={file}
-                type="file"
-                accept="application/json,.json"
-                hidden
-                onChange={(e) => {
-                  const f = (e.target as HTMLInputElement).files?.[0]
-                  if (f) importFile(f)
-                  ;(e.target as HTMLInputElement).value = ''
-                }}
-              />
-            </div>
-          </Row>
-          <Backups open={open} />
-        </>
+                <button
+                  class="g-btn g-btn--sm"
+                  type="button"
+                  onClick={() =>
+                    api
+                      .post('/api/browser/sign-in')
+                      .then(() => notify(t('Sign in in the window that opened, then close it.')))
+                      .catch((e: Error) => notify(e.message))
+                  }
+                >
+                  {t('Sign in to networks')}
+                </button>
+              </Row>
+              <Row label={t('Saved accounts')}>
+                <Accounts notify={notify} />
+              </Row>
+              <Row label={t('Data')}>
+                <div class="sm-inline">
+                  <a class="g-btn g-btn--sm" href="/api/export" download>
+                    {t('Export everything')}
+                  </a>
+                  <button
+                    class="g-btn g-btn--ghost g-btn--sm"
+                    type="button"
+                    onClick={() => file.current?.click()}
+                  >
+                    {t('Import')}
+                  </button>
+                  <input
+                    ref={file}
+                    type="file"
+                    accept="application/json,.json"
+                    hidden
+                    onChange={(e) => {
+                      const f = (e.target as HTMLInputElement).files?.[0]
+                      if (f) importFile(f)
+                      ;(e.target as HTMLInputElement).value = ''
+                    }}
+                  />
+                </div>
+              </Row>
+              <Backups open={open} />
+            </>
+          }
+        </Part>
       )}
       <p class="sm-credit">
         {t('SocialMonitor {version}. Free and open source. Built by Shades Media Group.', {
@@ -251,7 +292,7 @@ export function SettingsSheet({
           {t('Source')}
         </a>
       </p>
-    </Sheet>
+    </Frame>
   )
 }
 

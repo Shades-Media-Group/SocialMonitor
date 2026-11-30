@@ -2,6 +2,10 @@ import type { Dict } from '../i18n.ts'
 
 export const fr: Dict = {
   strings: {
+    // Settings is a page; its parts.
+    General: 'Général',
+    'Sign-in security': 'Sécurité de connexion',
+    Workspace: 'Espace de travail',
     // Cards ask one question each.
     'Who is talked about most?': 'De qui parle-t-on le plus ?',
     'Which brand gets the most comments?': 'Quelle marque reçoit le plus de commentaires ?',

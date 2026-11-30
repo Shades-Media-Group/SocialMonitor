@@ -5,12 +5,12 @@ import { LANGS, lang, setLang, t } from './i18n.ts'
 import { loadPrefs } from './prefs.ts'
 import type { BrandRow, Network, RunRow } from './api.ts'
 import { api } from './api.ts'
-import { Icon, Mark, Menu, Modal, ago, fmt } from './ui.tsx'
+import { Icon, Mark, Menu, Modal, ago, fmt, navigate } from './ui.tsx'
 import type { IconName } from 'shades-gradient'
 import { Palette } from './palette.tsx'
 import { UpdateSheet } from './update.tsx'
 import { RunActivity, progressShare, readProgress } from './run-activity.tsx'
-import { SettingsSheet } from './settings.tsx'
+import { SETTINGS_PARTS, SettingsPage } from './settings.tsx'
 import type { ViewMode } from './json.tsx'
 import { readMode, saveMode } from './json.tsx'
 import { Home } from './home.tsx'
@@ -51,6 +51,7 @@ export type Route =
   | { page: 'people' }
   | { page: 'compare' }
   | { page: 'activity' }
+  | { page: 'settings' }
 
 export function readRoute(): Route {
   // Old bookmarks and links used #/b/1/overview; they move to the clean address.
@@ -60,6 +61,7 @@ export function readRoute(): Route {
   if (a === 'people') return { page: 'people' }
   if (a === 'compare') return { page: 'compare' }
   if (a === 'activity') return { page: 'activity' }
+  if (a === 'settings') return { page: 'settings' }
   if (a === 'print' && Number(b) > 0) return { page: 'print', brandId: Number(b) }
   if (a === 'b' && Number(b) > 0) {
     const tab = (TABS.some(([t]) => t === c) ? c : 'overview') as Tab
@@ -159,7 +161,6 @@ function Dashboard({ me }: { me: Me }) {
   const [loaded, setLoaded] = useState(false)
   const [route, setRoute] = useState<Route>(readRoute)
   const [update, setUpdate] = useState<{ open: boolean; brandId?: number }>({ open: false })
-  const [settingsOpen, setSettingsOpen] = useState(false)
   // A super admin without a second step is asked to add one, once per sign-in (per tab).
   const [askSecond, setAskSecond] = useState(() => {
     try {
@@ -380,22 +381,21 @@ function Dashboard({ me }: { me: Me }) {
             </a>
           )}
           <span class="sm-rail__spacer" />
-          <button
+          <a
             class="sm-rail__btn"
-            type="button"
+            href="/settings"
+            aria-current={route.page === 'settings' ? 'page' : undefined}
             aria-label={t('Settings')}
             data-tip={t('Settings')}
-            onClick={() => setSettingsOpen(true)}
           >
             <Icon name="settings" size={18} />
-          </button>
+          </a>
           <div class="sm-rail__me">
             <Menu
               label={t('Account')}
               align="start"
               items={[
-                { label: me.name || me.email, onSelect: () => setSettingsOpen(true) },
-                { label: t('Settings'), onSelect: () => setSettingsOpen(true) },
+                { label: me.name || me.email, onSelect: () => navigate('/settings') },
                 { label: t('Sign out'), onSelect: () => void signOut() },
               ]}
             >
@@ -408,7 +408,13 @@ function Dashboard({ me }: { me: Me }) {
 
         <div class="sm-navpanel">
           <div class="sm-navpanel__head">
-            <b>{route.page === 'people' ? t('People') : t('Brands')}</b>
+            <b>
+              {route.page === 'people'
+                ? t('People')
+                : route.page === 'settings'
+                  ? t('Settings')
+                  : t('Brands')}
+            </b>
             <button
               class="sm-navpanel__icon"
               type="button"
@@ -436,87 +442,101 @@ function Dashboard({ me }: { me: Me }) {
               <Icon name="close" size={15} />
             </button>
           </div>
-          <nav class="sm-nav__list" onClick={() => setNavOpen(false)}>
-            <a
-              class="sm-nav__item"
-              href="/"
-              aria-current={route.page === 'home' ? 'page' : undefined}
-            >
-              <Icon name="grid" size={15} />
-              <span class="sm-nav__name">{t('All brands')}</span>
-              <span class="sm-nav__num g-num">{brands.length}</span>
-            </a>
-            {brands.length > 1 && (
+          {route.page === 'settings' ? (
+            <nav class="sm-nav__list" onClick={() => setNavOpen(false)}>
+              {SETTINGS_PARTS.filter(([k]) => k !== 'workspace' || me.super).map(([k, text]) => (
+                <button
+                  class="sm-nav__item"
+                  type="button"
+                  onClick={() =>
+                    document
+                      .getElementById(`settings-${k}`)
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+                  }
+                >
+                  <Icon
+                    name={k === 'general' ? 'settings' : k === 'account' ? 'lock' : 'layers'}
+                    size={15}
+                  />
+                  <span class="sm-nav__name">{t(text)}</span>
+                </button>
+              ))}
+            </nav>
+          ) : (
+            <nav class="sm-nav__list" onClick={() => setNavOpen(false)}>
               <a
                 class="sm-nav__item"
-                href="/compare"
-                aria-current={route.page === 'compare' ? 'page' : undefined}
+                href="/"
+                aria-current={route.page === 'home' ? 'page' : undefined}
               >
-                <Icon name="layers" size={15} />
-                <span class="sm-nav__name">{t('Compare brands')}</span>
+                <Icon name="grid" size={15} />
+                <span class="sm-nav__name">{t('All brands')}</span>
+                <span class="sm-nav__num g-num">{brands.length}</span>
               </a>
-            )}
-            <p class="sm-nav__group">{t('Brands')}</p>
-            {brands.map((b) => {
-              const open = brand?.id === b.id
-              const waiting = b.counts.needs_reply ?? 0
-              return (
-                <div class={`sm-nav__brand${open ? ' is-open' : ''}`}>
-                  <a
-                    class="sm-nav__item"
-                    href={`/b/${b.id}/overview`}
-                    aria-current={
-                      open && route.page === 'brand' && route.tab === 'overview'
-                        ? 'page'
-                        : undefined
-                    }
-                  >
-                    <span class="sm-nav__initial" aria-hidden="true">
-                      {b.name.slice(0, 1).toUpperCase()}
-                    </span>
-                    <span class="sm-nav__name">{b.name}</span>
-                    {waiting > 0 ? (
-                      <span class="sm-nav__count g-num" title={t('Waiting for an answer')}>
-                        {waiting}
+              {brands.length > 1 && (
+                <a
+                  class="sm-nav__item"
+                  href="/compare"
+                  aria-current={route.page === 'compare' ? 'page' : undefined}
+                >
+                  <Icon name="layers" size={15} />
+                  <span class="sm-nav__name">{t('Compare brands')}</span>
+                </a>
+              )}
+              <p class="sm-nav__group">{t('Brands')}</p>
+              {brands.map((b) => {
+                const open = brand?.id === b.id
+                const waiting = b.counts.needs_reply ?? 0
+                return (
+                  <div class={`sm-nav__brand${open ? ' is-open' : ''}`}>
+                    <a
+                      class="sm-nav__item"
+                      href={`/b/${b.id}/overview`}
+                      aria-current={
+                        open && route.page === 'brand' && route.tab === 'overview'
+                          ? 'page'
+                          : undefined
+                      }
+                    >
+                      <span class="sm-nav__initial" aria-hidden="true">
+                        {b.name.slice(0, 1).toUpperCase()}
                       </span>
-                    ) : (
-                      <span class="sm-nav__num g-num">{fmt(b.counts.total ?? 0)}</span>
+                      <span class="sm-nav__name">{b.name}</span>
+                      {waiting > 0 ? (
+                        <span class="sm-nav__count g-num" title={t('Waiting for an answer')}>
+                          {waiting}
+                        </span>
+                      ) : (
+                        <span class="sm-nav__num g-num">{fmt(b.counts.total ?? 0)}</span>
+                      )}
+                    </a>
+                    {open && route.page === 'brand' && (
+                      <div class="sm-nav__sub">
+                        {tabsFor(b, me.super).map(([k, text]) => (
+                          <a
+                            class="sm-nav__item"
+                            href={`/b/${b.id}/${k}`}
+                            aria-current={route.tab === k ? 'page' : undefined}
+                          >
+                            <Icon name={TAB_ICON[k]} size={15} />
+                            <span class="sm-nav__name">{t(text)}</span>
+                            {k === 'comments' && (
+                              <span class="sm-nav__num g-num">{fmt(b.counts.total ?? 0)}</span>
+                            )}
+                          </a>
+                        ))}
+                      </div>
                     )}
-                  </a>
-                  {open && route.page === 'brand' && (
-                    <div class="sm-nav__sub">
-                      {tabsFor(b, me.super).map(([k, text]) => (
-                        <a
-                          class="sm-nav__item"
-                          href={`/b/${b.id}/${k}`}
-                          aria-current={route.tab === k ? 'page' : undefined}
-                        >
-                          <Icon name={TAB_ICON[k]} size={15} />
-                          <span class="sm-nav__name">{t(text)}</span>
-                          {k === 'comments' && (
-                            <span class="sm-nav__num g-num">{fmt(b.counts.total ?? 0)}</span>
-                          )}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                </div>
-              )
-            })}
-          </nav>
+                  </div>
+                )
+              })}
+            </nav>
+          )}
           <div class="sm-navpanel__foot">
             <span class="sm-live-dot" aria-hidden="true" data-on={running ? '1' : undefined} />
             <span class="sm-navpanel__status">
               {running ? t('Reading…') : t('Updated {when}', { when: ago(lastRun) })}
             </span>
-            <button
-              class="sm-navpanel__out"
-              type="button"
-              title={me.name || me.email}
-              onClick={() => void signOut()}
-            >
-              {t('Sign out')}
-            </button>
           </div>
         </div>
       </aside>
@@ -542,6 +562,8 @@ function Dashboard({ me }: { me: Me }) {
           <Compare {...page} />
         ) : route.page === 'activity' && manages ? (
           <Activity {...page} />
+        ) : route.page === 'settings' ? (
+          <SettingsPage {...page} />
         ) : route.page === 'brand' && brand ? (
           <BrandPage {...page} brand={brand} tab={route.tab} />
         ) : (
@@ -562,7 +584,6 @@ function Dashboard({ me }: { me: Me }) {
         onClose={() => setUpdate({ open: false })}
         {...state}
       />
-      <SettingsSheet open={settingsOpen} onClose={() => setSettingsOpen(false)} {...state} />
       {askSecond && (
         <Modal title={t('Protect your super admin account')} onClose={later}>
           <div class="sm-ask">
@@ -579,7 +600,7 @@ function Dashboard({ me }: { me: Me }) {
                 autofocus
                 onClick={() => {
                   later()
-                  setSettingsOpen(true)
+                  navigate('/settings')
                 }}
               >
                 {t('Add one now')}
@@ -597,7 +618,7 @@ function Dashboard({ me }: { me: Me }) {
           brand={brand}
           manages={manages}
           onClose={() => setPalette(false)}
-          openSettings={() => setSettingsOpen(true)}
+          openSettings={() => navigate('/settings')}
           openUpdate={(id) => setUpdate({ open: true, brandId: id })}
         />
       )}
