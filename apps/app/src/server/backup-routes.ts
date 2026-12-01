@@ -1,6 +1,6 @@
 import { mkdtempSync, rmSync } from 'node:fs'
 import { basename, dirname, join } from 'node:path'
-import { snapshotDb } from '../../../../scripts/backup.mjs'
+import { snapshotDb } from '../../../../scripts/snapshot.mjs'
 import { audit } from '../core/audit.ts'
 import { sessionCookie } from '../core/auth.ts'
 import {

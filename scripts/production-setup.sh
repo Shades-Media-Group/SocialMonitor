@@ -195,24 +195,6 @@ if [ ! -s "$REPO/data/socialmonitor.db" ]; then
   ask SOCIALMONITOR_ADMIN_NAME "  Name"
   ask_secret SOCIALMONITOR_ADMIN_PASSWORD "  Password (at least 10 characters)"
 fi
-echo "Off-site backups to Cloudflare R2 or a folder such as OneDrive (docs/server.md#backups):"
-ask RESTIC_REPOSITORY "  RESTIC_REPOSITORY (s3:https://<account-id>.r2.cloudflarestorage.com/socialmonitor-backup, or /mnt/c/Users/<you>/OneDrive/SocialMonitor-backup)"
-if [ -n "$(get RESTIC_REPOSITORY)" ] && [ -z "$(get RESTIC_PASSWORD_FILE)" ]; then
-  read -r -s -p "  The restic password (from your password manager): " restic_password </dev/tty
-  echo
-  if [ -n "$restic_password" ]; then
-    (umask 077 && printf '%s\n' "$restic_password" >"$CONF/restic-password")
-    set_value RESTIC_PASSWORD_FILE "$CONF/restic-password"
-  fi
-  unset restic_password
-fi
-# A folder repository (for example OneDrive under /mnt/c) needs no keys; only R2 does.
-case "$(get RESTIC_REPOSITORY)" in
-  s3:*)
-    ask AWS_ACCESS_KEY_ID "  R2 access key ID (Object Read & Write, this bucket only)"
-    ask_secret AWS_SECRET_ACCESS_KEY "  R2 secret access key"
-    ;;
-esac
 chmod 600 "$ENV"
 echo ".env is ready, readable by you only."
 
@@ -288,43 +270,16 @@ Environment=PATH=$BIN_PATH
 [Install]
 WantedBy=multi-user.target
 EOF
-for job in backup restore-test; do
-  args=""
-  [ "$job" = restore-test ] && args=" --test-restore"
-  unit "socialmonitor-$job.service" <<EOF
-[Unit]
-Description=SocialMonitor: the off-site $job (scripts/backup.mjs$args)
-
-[Service]
-Type=oneshot
-User=$USER
-WorkingDirectory=$REPO
-ExecStart=$NODE $REPO/scripts/backup.mjs$args
-Environment=PATH=$BIN_PATH
-EOF
+# The off-site restic backup and its restore test were retired on 2026-12-01; the PC's own backup
+# job copies the daily export (deploy/server/export.sh) instead. Older setups still have the units.
+for old in socialmonitor-backup socialmonitor-restore-test; do
+  if [ -f "/etc/systemd/system/$old.timer" ] || [ -f "/etc/systemd/system/$old.service" ]; then
+    sudo systemctl disable --now --quiet "$old.timer" 2>/dev/null || true
+    sudo rm -f "/etc/systemd/system/$old.timer" "/etc/systemd/system/$old.service"
+    sudo systemctl reset-failed "$old.service" 2>/dev/null || true
+    echo "Removed the retired $old units."
+  fi
 done
-unit socialmonitor-backup.timer <<'EOF'
-[Unit]
-Description=SocialMonitor: the off-site backup, every night at 02:30
-
-[Timer]
-OnCalendar=*-*-* 02:30:00
-Persistent=true
-
-[Install]
-WantedBy=timers.target
-EOF
-unit socialmonitor-restore-test.timer <<'EOF'
-[Unit]
-Description=SocialMonitor: the restore test, on the first Sunday of each month at 04:00
-
-[Timer]
-OnCalendar=Sun *-*-01..07 04:00:00
-Persistent=true
-
-[Install]
-WantedBy=timers.target
-EOF
 sudo systemctl daemon-reload
 start_unit() { # enabled at boot, and running; restarted when its unit file changed
   sudo systemctl enable --quiet "$1"
@@ -334,9 +289,6 @@ start_unit() { # enabled at boot, and running; restarted when its unit file chan
   esac
 }
 start_unit socialmonitor.service
-command -v restic >/dev/null || warn "restic isn't installed, so the backup timers will fail: sudo apt install restic"
-start_unit socialmonitor-backup.timer
-start_unit socialmonitor-restore-test.timer
 if [ -f "$REPO/data/tunnel/credentials.json" ]; then
   start_unit socialmonitor-tunnel.service
   echo "The tunnel runs."

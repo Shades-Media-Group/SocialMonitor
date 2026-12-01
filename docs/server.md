@@ -62,7 +62,7 @@ The history the PC first cloned is the trusted baseline: setup made that commit 
 `scripts/production.mjs` is one Node process, run by the systemd unit `socialmonitor`. It runs the dashboard as a child process, on `127.0.0.1:4400`, and starts it again with growing pauses if it stops. Every 60 seconds it runs `git fetch origin main`. When the tip is new and passes the signature checks, it goes through these steps:
 
 1. **Build.** It checks the commit out with `git worktree` into `~/.local/share/socialmonitor/releases/<sha>`, then runs `yarn install --frozen-lockfile`, the dashboard's build and Playwright's Chromium install there. The live app isn't touched. A build that fails twice changes nothing.
-2. **Back up.** It makes a consistent copy of the database to `data/backups/pre-<sha>-<time>.db` and keeps the last 20. When restic is set up, it also runs `scripts/backup.mjs`.
+2. **Back up.** It makes a consistent copy of the database to `data/backups/pre-<sha>-<time>.db` and keeps the last 20.
 3. **Switch.** It stops the app, points `~/.local/share/socialmonitor/current` at the new release, and starts it. Every release reads the repository's own `data/` and `.env`.
 4. **Check its health.** It waits up to 120 seconds for `/api/health` to report the new commit.
 5. **Roll back when unhealthy.** It goes back to the previous release. If the new release changed the database's schema, it first restores the copy from step 2; that loses only what the failed release wrote in the minutes it was up. The commit is then left alone until a newer one comes.
@@ -92,7 +92,7 @@ From a Mac chat, send the **Server Remote** chat a message for anything on the P
 In WSL Ubuntu, with the Server Remote chat:
 
 1. Turn on systemd: run `printf '[boot]\nsystemd=true\n' | sudo tee -a /etc/wsl.conf`, then `wsl --shutdown` in Windows PowerShell, then open Ubuntu again.
-2. Install Node 22 with nvm (`nvm install 22 && nvm alias default 22`), then `npm install -g yarn`, then `sudo apt install git restic`. Install Claude Code too (`curl -fsSL https://claude.ai/install.sh | bash`), and get its token with `claude setup-token`.
+2. Install Node 22 with nvm (`nvm install 22 && nvm alias default 22`), then `npm install -g yarn`, then `sudo apt install git`. Install Claude Code too (`curl -fsSL https://claude.ai/install.sh | bash`), and get its token with `claude setup-token`.
 3. Clone the repository and run the setup. It asks for each setting; secrets are typed hidden, and it is safe to run again:
 
    ```bash
@@ -198,9 +198,13 @@ Its only route is that hostname to `http://127.0.0.1:4400`; everything else gets
 
 ## Backups
 
-`scripts/backup.mjs` makes an encrypted backup of `data/` every night with [restic](https://restic.net) and sends it to a Cloudflare R2 bucket. It takes a consistent copy of the database while SocialMonitor runs, and adds the reports, the media, `templates.json` and `brands.seed.json`. It leaves out the browser profile, the cache, the keys and the tunnel's files, because they belong to one machine. Once a month a restore test brings the latest backup back into a temporary folder and checks the database there.
+SocialMonitor keeps three kinds of copies of its database, all on the PC:
 
-Every run writes to `data/backup.log` and puts its result in `data/backup-status.json`. It exits with an error when something fails, so Task Scheduler or launchd shows the failure.
+- **Before each release**, the updater saves `data/backups/pre-<sha>-<time>.db` and keeps the last 20 (see [What the updater does](#what-the-updater-does)).
+- **Every day at 05:00**, the PC's backup job runs `node scripts/export.mjs <outfile>` from the repository and keeps a copy in `C:\Users\crist\Documents\Shades Backups\SocialMonitor`. `export.mjs` takes a consistent copy while SocialMonitor runs, checks it with `PRAGMA integrity_check`, prints one line and exits 0, or prints the problem and exits 1.
+- **Every day at 05:20**, the PC's vault job checks each export opens, packs them into one archive with `SHA256SUMS` and `RESTORE.txt`, writes it to a second physical disk, reads it back, and re-checks every archive once a week. That job belongs to the PC (Server Remote), not to this repository.
+
+The copies hold the database only: media and reports stay as files in `data/`. There is no off-site copy in the cloud; the off-site restic backup to Cloudflare R2 was retired on 2026-12-01.
 
 ### Download and restore in Settings
 
@@ -210,95 +214,10 @@ Super admins have a **Backups** row in Settings:
 - **Restore from backup** puts such a file back in place of everything. Type `RESTORE` to confirm. The server checks the file first: it must be SQLite, pass `PRAGMA integrity_check`, have SocialMonitor's tables, and hold nothing this version does not know (a file from a newer version is refused; an older one is migrated). It refuses while an update runs, and holds new updates until it is done. It saves the current database as `data/backups/pre-restore-<time>.db`, beside the updater's pre-release copies, then copies the file into the live database with SQLite's backup API, on the same open handle, and runs the migrations. The restore is logged in the old database (so the safety copy says why it exists) and in the restored one. Everyone is signed out and signs in with the accounts in the backup. Uploads are capped at 1 GB and streamed to disk.
 - **Automatic copies** lists `data/backups`, read-only.
 
-Saved network passwords in a restored database open only with the same `SOCIALMONITOR_VAULT_KEY`.
+Saved network passwords in a restored database open only with the same `SOCIALMONITOR_VAULT_KEY`, so keep that key in your password manager.
 
-On the Windows PC, a daily job keeps a copy in `C:\Users\crist\Documents\Shades Backups\SocialMonitor`. It runs `node scripts/export.mjs <outfile>` from the repository.
+### Restore without the dashboard
 
-### Set up the bucket, once
-
-1. **Create the bucket.** In Cloudflare, open R2 → Create bucket and name it, for example, `socialmonitor-backup`. Note your account ID from the R2 overview.
-2. **Create the nightly key.** Open R2 → Manage API tokens → Create API token, choose **Object Read & Write** and limit it to this one bucket. Copy the Access Key ID and the Secret Access Key; Cloudflare shows them only once. Only this key goes on the server.
-3. **Create the restic password.** Run `openssl rand -base64 32`. Save the result in your password manager and keep a printed copy somewhere safe and offline. **If you lose this password, you lose every backup**: nobody, Cloudflare included, can decrypt them without it. On the server, put it in a file outside the repository that only your user can read, for example `~/.config/socialmonitor/restic-password` (`chmod 600`) or `%USERPROFILE%\.socialmonitor\restic-password`.
-4. **Add the settings to `.env`** at the repository root (it is git-ignored), or to the server's environment:
-
-   ```bash
-   RESTIC_REPOSITORY=s3:https://<account-id>.r2.cloudflarestorage.com/socialmonitor-backup
-   RESTIC_PASSWORD_FILE=/home/you/.config/socialmonitor/restic-password
-   AWS_ACCESS_KEY_ID=<nightly key id>
-   AWS_SECRET_ACCESS_KEY=<nightly key secret>
-   ```
-
-5. **Initialize the repository.** Install restic (`winget install restic.restic`, `brew install restic` or `apt install restic`). In a terminal with those four values set, run `restic init`.
-6. **Lock the bucket.** R2 has no write-only key: an Object Read & Write key can also delete objects. R2 also has no object versioning. A **bucket lock** is what protects the backups. Open the bucket → Settings → Bucket lock rules → Add rule, and add one rule for each of these prefixes, with retention **Indefinite**: `config`, `keys/`, `data/`, `index/` and `snapshots/`. Leave `locks/` out, because restic removes its own lock files after each run. From then on, a stolen nightly key or ransomware on the server can add backups but cannot delete or overwrite them. The rules can only be changed from your Cloudflare account, which is why that account needs two-factor sign-in.
-7. **Run it once by hand** and check the log:
-
-   ```bash
-   node scripts/backup.mjs
-   node scripts/backup.mjs --test-restore
-   ```
-
-### Or a folder, without a bucket
-
-restic can also write to a folder. On the Windows PC, a folder inside OneDrive gives an off-site copy with no Cloudflare bucket: OneDrive uploads the encrypted files, and its version history keeps older copies for 30 days. From WSL, point the repository at the Windows folder and leave the AWS keys out:
-
-```bash
-RESTIC_REPOSITORY=/mnt/c/Users/<you>/OneDrive/SocialMonitor-backup
-RESTIC_PASSWORD_FILE=/home/you/.config/socialmonitor/restic-password
-```
-
-Then run `restic init` and the two test runs from step 7. A folder has no bucket lock, so ransomware on the PC can delete it too; OneDrive's version history and Recycle Bin are the only way back. The R2 bucket with its lock is the stronger choice when you can have it.
-
-Also keep `SOCIALMONITOR_VAULT_KEY` in your password manager. The backup holds the saved accounts encrypted, and they open again only with the same key.
-
-### Schedule
-
-- **Windows:** in PowerShell opened as administrator, from the repository, run `powershell -ExecutionPolicy Bypass -File scripts\windows-backup.ps1`. It registers the backup every night at 02:30 and the restore test every four weeks, on Sunday at 04:00. Both run as your user, whether or not anyone is signed in, and a run missed while the PC was off starts once it is back. Add `-Remove` to take them out.
-- **macOS:** add a launchd agent at `~/Library/LaunchAgents/md.shades.socialmonitor.backup.plist`, then run `launchctl load` on that file. Copy it with `--test-restore` added to the arguments, a different label, and `<key>Day</key><integer>1</integer>` in the interval, for the monthly restore test. A LaunchAgent runs only while you are signed in, so on a headless Mac make it a LaunchDaemon with a `UserName` key.
-
-  ```xml
-  <?xml version="1.0" encoding="UTF-8"?>
-  <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-  <plist version="1.0">
-  <dict>
-    <key>Label</key><string>md.shades.socialmonitor.backup</string>
-    <key>WorkingDirectory</key><string>/Users/you/SocialMonitor</string>
-    <key>ProgramArguments</key>
-    <array>
-      <string>/Users/you/.nvm/versions/node/v22.23.1/bin/node</string>
-      <string>scripts/backup.mjs</string>
-    </array>
-    <key>EnvironmentVariables</key>
-    <dict><key>RESTIC_BIN</key><string>/opt/homebrew/bin/restic</string></dict>
-    <key>StartCalendarInterval</key>
-    <dict><key>Hour</key><integer>2</integer><key>Minute</key><integer>30</integer></dict>
-  </dict>
-  </plist>
-  ```
-
-### Retention and pruning
-
-The aim is to keep 30 daily and 12 monthly snapshots. Removing the older ones deletes objects, so the nightly run never does it. It forgets old snapshots only when a separate prune credential is set (`RESTIC_PRUNE_AWS_ACCESS_KEY_ID` and `RESTIC_PRUNE_AWS_SECRET_ACCESS_KEY`), and that credential never lives on the server. Once a month, by hand:
-
-1. Create an R2 token with **Admin Read & Write**, or take it from your password manager.
-2. Remove the bucket lock rules.
-3. On the server, run one backup with the admin token set for that command only. It runs `restic forget --keep-daily 30 --keep-monthly 12 --prune`:
-
-   ```bash
-   RESTIC_PRUNE_AWS_ACCESS_KEY_ID=<admin id> RESTIC_PRUNE_AWS_SECRET_ACCESS_KEY=<admin secret> node scripts/backup.mjs
-   ```
-
-   In PowerShell, set them with `$env:RESTIC_PRUNE_AWS_ACCESS_KEY_ID='…'`, run `node scripts\backup.mjs`, then close the window.
-
-4. Add the lock rules back.
-
-Skipping a month costs only storage; nothing is lost.
-
-A folder repository has no separate prune credential, so every nightly run forgets and prunes on its own.
-
-### Restore
-
-1. On the machine you restore to, install restic and set the four settings above. Take the password from your password manager.
-2. Stop SocialMonitor, then pick a snapshot with `restic snapshots --tag socialmonitor`.
-3. Run `restic restore latest --tag socialmonitor --target restore` (or give a snapshot ID instead of `latest`). Restic recreates the original folders under `restore/`.
-4. Copy `…/data/backup-snapshot/socialmonitor.db` to `data/socialmonitor.db`. Delete any `data/socialmonitor.db-wal` and `data/socialmonitor.db-shm` left from the old database. Then copy `reports/`, `media/`, `templates.json` and `brands.seed.json` back into `data/`.
-5. Start SocialMonitor. Then set things up again as in [What moves](#what-moves-and-what-does-not): sign in to the networks, and re-enter saved accounts unless `SOCIALMONITOR_VAULT_KEY` is the same.
+1. Stop SocialMonitor (`sudo systemctl stop socialmonitor`).
+2. Copy the chosen `.db` file to `data/socialmonitor.db`. Delete any `data/socialmonitor.db-wal` and `data/socialmonitor.db-shm` left from the old database.
+3. Start SocialMonitor. It runs the migrations on start. Then set things up again as in [What moves](#what-moves-and-what-does-not): sign in to the networks, and re-enter saved accounts unless `SOCIALMONITOR_VAULT_KEY` is the same.

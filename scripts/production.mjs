@@ -41,8 +41,7 @@ import { homedir } from 'node:os'
 import { basename, dirname, join, resolve } from 'node:path'
 import { DatabaseSync } from 'node:sqlite'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { parseEnv } from 'node:util'
-import { missingSettings, snapshotDb } from './backup.mjs'
+import { snapshotDb } from './snapshot.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DB_NAME = 'socialmonitor.db'
@@ -156,7 +155,6 @@ const versionOf = (dir) => {
  *   child    { start(dir), stop(): Promise }   the app process
  *   health   () => Promise<{ ok, commit } | null>
  *   build    (dir) => Promise                  install and build a release folder; throws on failure
- *   offsite  () => Promise                     the restic backup, when configured
  *   onLive   (sha) => Promise                  after a healthy release
  */
 export function updater(o) {
@@ -260,9 +258,6 @@ export function updater(o) {
         status('failed', 'the backup failed: nothing changed')
         return false
       }
-      await o
-        .offsite?.()
-        .catch((e) => log(`off-site backup failed (${e.message}); releasing anyway`))
     }
 
     const schema = schemaOf(db)
@@ -496,16 +491,6 @@ async function main() {
       await run('yarn', ['--cwd', 'apps/app', 'build'], dir, buildLog)
       // The Chromium this Playwright version expects; a no-op when it is already there.
       await run(join(dir, 'node_modules/.bin/playwright'), ['install', 'chromium'], dir, buildLog)
-    },
-    offsite: async () => {
-      let conf = { ...process.env }
-      try {
-        conf = { ...parseEnv(readFileSync(p.envFile, 'utf8')), ...process.env }
-      } catch {
-        /* no .env */
-      }
-      if (missingSettings(conf).length) return
-      await run(process.execPath, ['scripts/backup.mjs'], p.repo, join(p.state, 'offsite.log'))
     },
     onLive: async (sha) => {
       // The checkout at the repository root follows the live commit, so its scripts (this updater,

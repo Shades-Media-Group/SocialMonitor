@@ -3,7 +3,7 @@ import { open } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { DatabaseSync, backup } from 'node:sqlite'
-import { TABLES, snapshotDb } from '../../../../scripts/backup.mjs'
+import { TABLES, snapshotDb } from '../../../../scripts/snapshot.mjs'
 import type { DB } from './db.ts'
 import { openDb, upgradeDb } from './db.ts'
 

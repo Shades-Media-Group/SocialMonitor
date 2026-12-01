@@ -15,7 +15,7 @@ import { fileURLToPath } from 'node:url'
 // node:sqlite still prints an "experimental" warning on stderr; callers log stderr, so this script
 // stays quiet. Loaded after the listener is gone, since the warning fires when node:sqlite loads.
 process.removeAllListeners('warning')
-const { checkDb, snapshotDb } = await import('./backup.mjs')
+const { checkDb, snapshotDb } = await import('./snapshot.mjs')
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const out = process.argv[2]
