@@ -51,7 +51,7 @@
   "devDependencies": {
     "@eslint/js": "^10",
     "@fontsource/space-grotesk": "^5.3.0",
-    "@playwright/test": "^1.64.1",
+    "@playwright/test": "^1.66.1",
     "@preact/preset-vite": "^2.10.6",
     "@types/node": "^26",
     "eslint": "^10",
@@ -59,15 +59,15 @@
     "opentype.js": "^2",
     "prettier": "^3",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.72.1",
-    "vite": "^8.3.5",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
     "vitest": "^5",
-    "wrangler": "^4.157.0"
+    "wrangler": "^4.177.0"
   },
   "dependencies": {
     "@fontsource-variable/hanken-grotesk": "^5.3.0",
     "@fontsource-variable/inter": "^5.3.0",
-    "@simplewebauthn/browser": "14.0.0",
+    "@simplewebauthn/browser": "14.2.0",
     "preact": "^10",
     "shades-gradient": "https://github.com/Shades-Media-Group/gradient/releases/download/v0.20.0/shades-gradient-0.20.0.tgz",
     "uqr": "0.1.3"
